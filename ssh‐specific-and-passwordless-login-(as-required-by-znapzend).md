@@ -7,7 +7,7 @@ It seems that MacOS clients only accept ssh keys of the **25519** type (apparent
 `ssh-copy-id -i ~/.ssh/id_ed25519 root@[MacOS remote hostname]`
 
 
-... and then test the connection using ssh.
+... and then test the connection using ssh (add the `-v` flag to verify which key was used).
 
 
 **References**
