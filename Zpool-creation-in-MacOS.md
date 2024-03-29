@@ -28,4 +28,4 @@ Should be all set. One can enable the `sharenfs` zpool property to automatically
 
 
 References:
-- the OpenZFSonOSX user [forum](https://openzfsonosx.org/forum/index.php), more specifically a post by [https://openzfsonosx.org/forum/memberlist.php?mode=viewprofile&u=314](https://openzfsonosx.org/forum/viewtopic.php?f=11&t=3812&p=12385#p12385)
+- the OpenZFSonOSX user [forum](https://openzfsonosx.org/forum/index.php), more specifically a post by [FadingIntoBlue](https://openzfsonosx.org/forum/viewtopic.php?f=11&t=3812&p=12385#p12385)
