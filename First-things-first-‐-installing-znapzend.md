@@ -12,5 +12,7 @@ Useful commands:
 - checking the state of the daemon:
 
 `sudo launchctl list | grep znap`
+
 should return a status of "0"
+
 `41833	0	homebrew.mxcl.znapzend`
