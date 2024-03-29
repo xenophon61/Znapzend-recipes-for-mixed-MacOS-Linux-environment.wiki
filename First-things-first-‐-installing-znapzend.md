@@ -6,8 +6,10 @@ MacOS running Sonoma 14.4.1
 
 Useful commands:
 - restarting the znapzend daemon (the "kill -HUP" doesn't work in MacOS)
+
 `sudo brew services restart znapzend`
 - the error log can be found at
+
 `tail /usr/local/var/log/znapzend.err.log`
 - checking the state of the daemon:
 
