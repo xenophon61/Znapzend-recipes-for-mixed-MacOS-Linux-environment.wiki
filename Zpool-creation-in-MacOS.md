@@ -1,6 +1,6 @@
 The key issue revolves around the "_casesensitivity_" feature, which is NOT compatible with MacOS ― the pool is mounted as "HFS+ (case-sensitive)" and is essentially unusable.
 
-Creating a pool in MacOS (using spinning disks) should resemble this:
+**Creating a pool in MacOS** (using spinning disks) should resemble this:
 
 `zpool create -o ashift=12 -O casesensitivity=insensitive -O normalization=formD -O checksum=edonr -O compression=lz4 -O atime=off [pool name] /dev/diskX`
 
@@ -27,5 +27,5 @@ Now, let's set some [properties](https://github.com/oetiker/znapzend) required b
 Should be all set. One can enable the `sharenfs` zpool property to automatically present nfs shares, but this will prevent the machine from sleeping (the nfsd daemon is responsible).
 
 
-References:
+**References**:
 - the OpenZFSonOSX user [forum](https://openzfsonosx.org/forum/index.php), more specifically a post by [FadingIntoBlue](https://openzfsonosx.org/forum/viewtopic.php?f=11&t=3812&p=12385#p12385)
