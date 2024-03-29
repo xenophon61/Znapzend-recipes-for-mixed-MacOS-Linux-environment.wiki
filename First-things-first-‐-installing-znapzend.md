@@ -10,5 +10,7 @@ Useful commands:
 - the error log can be found at
 `tail /usr/local/var/log/znapzend.err.log`
 - checking the state of the daemon:
-`sudo launchctl list | grep znap
-41833	0	homebrew.mxcl.znapzend`
+
+`sudo launchctl list | grep znap`
+should return a status of "0"
+`41833	0	homebrew.mxcl.znapzend`
