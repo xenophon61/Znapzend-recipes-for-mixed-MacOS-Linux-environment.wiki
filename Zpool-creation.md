@@ -15,3 +15,10 @@ Then, enable some OSX-specific features as follows (as root):
 `zfs set com.apple.mimic=hfs [pool name]`
 
 `zfs set com.apple.devdisk=on [pool name]`
+
+
+Now, let's set some properties required by znapzend, irrespective whether it's the sending or receiving machine:
+
+`zfs allow root compression,create,destroy,mount,mountpoint,receive,rollback,send,snapshot [pool name]`
+
+`zfs allow [user name] compression,create,destroy,mount,mountpoint,receive,rollback,send,snapshot [pool name]`
