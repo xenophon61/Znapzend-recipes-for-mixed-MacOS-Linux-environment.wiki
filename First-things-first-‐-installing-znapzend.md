@@ -9,3 +9,6 @@ Useful commands:
 `sudo brew services restart znapzend`
 - the error log can be found at
 `tail /usr/local/var/log/znapzend.err.log`
+- checking the state of the daemon:
+`sudo launchctl list | grep znap
+41833	0	homebrew.mxcl.znapzend`
