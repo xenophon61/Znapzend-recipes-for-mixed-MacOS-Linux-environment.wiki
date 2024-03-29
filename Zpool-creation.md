@@ -4,7 +4,7 @@ Creating a pool in MacOS (using spinning disks) should resemble this:
 
 `zpool create -o ashift=12 -O casesensitivity=insensitive -O normalization=formD -O checksum=edonr -O compression=lz4 -O atime=off [pool name] /dev/diskX`
 
-It's best to use disk IDs instead of diskX, and this can be accomplished by re-importing as follows:
+It's best to use disk IDs instead of diskX, and this can be accomplished by first exporting, and then re-importing as follows:
 
 `zpool import -a -d /var/run/disk/by-id`
 
