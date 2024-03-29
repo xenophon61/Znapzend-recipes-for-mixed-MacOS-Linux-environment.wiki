@@ -3,3 +3,9 @@ MacOS running Sonoma 14.4.1
 - [znapzend](https://github.com/oetiker/znapzend) installed via [Homebrew](https://brew.sh) with a simple
 `brew install znapzend`
 - apply the fix for the homebrew.mxcl.znapzend.plist, as outlined [here](https://github.com/oetiker/znapzend/issues/638)
+
+Useful commands:
+- restarting the znapzend daemon (the "kill -HUP" doesn't work in MacOS)
+`sudo brew services restart znapzend`
+- the error log can be found at
+`tail /usr/local/var/log/znapzend.err.log`
