@@ -17,3 +17,9 @@ Usage notes:
 - if one was to `zfs send` from the Proxmox machine, the target zpool would have its case-sensitivity flag reset to case-sensitive (and thus essentially become unreadable to MacOS clients)
 
 - the flowchart is as follows: [A] backups to [B] and [C]; [B] can actually use the zpool directly, e.g. edit photos and such; [C] is just for archival purposes, but can also serve Samba shares locally
+
+
+Acknowledgements:
+
+- [lundman](https://openzfsonosx.org/forum/memberlist.php?mode=viewprofile&u=50), running the OpenZFSonOSX project, essentially single-handedly
+- [oetiker](https://github.com/oetiker), the primary author of znapzend
