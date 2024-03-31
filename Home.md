@@ -3,7 +3,7 @@ Welcome to the Znapzend-recipes-for-mixed-MacOS-Linux-environment wiki!
 My setup is as follows:
 
 - a MacOS workstation [A] currently running Sonoma 14.4.1, with OpenZFSonOSX and a `Homebrew` install of `znapzend`
-- a remote MacOS computer [B], again with OpenZFSonOSX, serving a backup `zpool`, but also a full-fledged workstation
+- a remote MacOS computer [B], again with OpenZFSonOSX, with a directly-attached backup `zpool`, but also a full-fledged workstation
 - a Proxmox server [C], with a 6-disk raidz2, serving as backup (also presenting Samba and AFP shares via an Ubuntu VM)
 
 All machines are current in terms of OS, ZFS versions and such.
@@ -14,7 +14,7 @@ Usage notes:
 
 - the Proxmox zpool, however, was created back in 2019 using the (default) case-sensitivity feature enabled
 
-- if one was to `zfs send` from the Proxmox machine, the target zpool would have its case-sensitivity flag reset to case-sensitive (and thus essentially become unreadable to MacOS clients)
+- if one was to `zfs send` from the Proxmox machine, the target zpool would have its case-sensitivity flag reset to case-sensitive (and thus essentially become unreadable to MacOS clients, at least as direct-attached storage)
 
 - the flowchart is as follows: [A] backups to [B] and [C]; [B] can actually use the zpool directly, e.g. edit photos and essentially use the ephemeral copy of data from [A]; [C] is just for archival purposes, but can also serve Samba shares in the local network
 
