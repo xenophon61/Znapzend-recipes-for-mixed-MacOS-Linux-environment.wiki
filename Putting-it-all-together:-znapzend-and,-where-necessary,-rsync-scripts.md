@@ -3,11 +3,11 @@ Interoperability between MacOS machines with cross-platform-compatible zpools (i
 A sample znapzendzetup is as follows:
 
 
-`dst_a=root@sekeri-5.local:Sekeri5/eAtreio-backup/eAtreio`
+`dst_a=root@ubuntuVM.local:ububtu-zpool/main-backup/office`
 
 `dst_a_plan=1months=>1days`
 
-`dst_b=xenophoncosteas@uganda.local:uganda/eAtreio`
+`dst_b=[myusesname]@[macOS].local:macos-zpool/office`
 
 `dst_b_plan=1months=>1days`
 
@@ -19,11 +19,11 @@ A sample znapzendzetup is as follows:
 
 `post_znap_cmd=off`
 
-`pre_znap_cmd=/usr/local/bin/wakeonlan a8:a1:59:be:79:b1`
+`pre_znap_cmd=/usr/local/bin/wakeonlan x8:x1:x9:xe:x9:x1`
 
 `recursive=on`
 
-`src=eAtreio`
+`src=office`
 
 `src_plan=1weeks=>30minutes,1months=>1days`
 
@@ -32,4 +32,6 @@ A sample znapzendzetup is as follows:
 `zend_delay=0`
 
 
-For the case-sensitive zpools under Proxmox, one has to opt for `rsync`ing to the MacOS clients for backup.
+For the case-sensitive zpools under Proxmox, one has to opt for `rsync`ing to the MacOS clients for backup. A sample crontab entry is as follows:
+
+`0 5 * * 1 /usr/sbin/etherwake -i enp6s0 x8:x1:x9:xe:x9:x1 && sleep 10 && /usr/bin/rsync --update -ra /proxmoxzpool/userdir/ [myusername]@[macOS].local:/Volumes/macos-zpool/userdir`
