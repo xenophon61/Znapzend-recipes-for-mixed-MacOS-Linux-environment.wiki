@@ -26,5 +26,8 @@ Then, recreate the key, say as root:
 `sh-3.2# ssh-copy-id -i ~/.ssh/id_ed25519.pub [username]@[remotehost]`
 
 
+This procedure works nicely in MacOS Sonoma, for a remote Sonoma host.
+
+
 **References**
 - a Medium article detailing the procedure to obtain an [25519](https://medium.com/risan/upgrade-your-ssh-key-to-ed25519-c6e8d60d3c54) key
