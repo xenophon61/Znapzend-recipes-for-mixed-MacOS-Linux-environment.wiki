@@ -9,7 +9,8 @@ It seems that MacOS clients only accept ssh keys of the **25519** type (apparent
 
 ... and then test the connection using ssh (add the `-v` flag to verify which key was used).
 
-An empiric obvervation
+**An empiric obvervation**
+
 Say you have been connecting all along with plain rsa keys, and now using the 25519 key. A situation may arise where `~/.ssh/knownhosts` has multiple keys and the znapzend daemon throws "Permission denied (publickey,password,keyboard-interactive)" errors.
 
 It's probably best to clean things up, by removing the keys. This should be done both at your user .ssh directory and after issuing a `sudo su`, for the root directory, as follows:
