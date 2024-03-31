@@ -4,9 +4,7 @@ A sample znapzendzetup is as follows:
 
 
 `dst_a=root@sekeri-5.local:Sekeri5/eAtreio-backup/eAtreio`
-
 `dst_a_plan=1months=>1days`
-
 `dst_b=xenophoncosteas@uganda.local:uganda/eAtreio`
 
 `dst_b_plan=1months=>1days`
