@@ -4,7 +4,9 @@ _A sample znapzendzetup is as follows:_
 
 
 `dst_a=root@ubuntuVM.local:ububtu-zpool/main-backup/office`
+
 `dst_a_plan=1months=>1days`
+
 `dst_b=[myusesname]@[macOS].local:macos-zpool/office`
 
 `dst_b_plan=1months=>1days`
