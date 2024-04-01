@@ -1,5 +1,7 @@
 Interoperability between MacOS machines with cross-platform-compatible zpools (i.e. non-case-sensitive) is very smooth. Znapzend can transfer data without difficulty, backing up to a network zfs storage pool that is fully accessible (i.e. DAS for the remote machine). It also backs up to Proxmox.
 
+***
+
 _A sample znapzendzetup is as follows:_
 
 
@@ -31,6 +33,8 @@ _A sample znapzendzetup is as follows:_
 
 `zend_delay=0`
 
+
+***
 
 _For the case-sensitive zpools under Proxmox, one has to opt for `rsync`ing to the MacOS clients for backup. A sample crontab entry is as follows:_
 
