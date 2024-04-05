@@ -8,7 +8,7 @@ This is necessary, in order to wake remote servers
 **Caffeinating the commands (znapzend and rsync)**
 
 **Trouble with MacOS targets (OpenZFSonOSX)**
-As of this writing, there are some issues with OpenZFS in OS X (currently version 2.2.2 for Sonoma), that may cause severe trouble, as outlined below
+As of this writing, there are some issues with OpenZFS in OS X (currently [version](https://openzfsonosx.org/wiki/Downloads) 2.2.2 for Sonoma), that may cause severe trouble, as outlined below
 
 - user space [freezes and slowdowns](https://openzfsonosx.org/forum/viewtopic.php?f=26&t=3757&start=30)
 - [kernel panics](https://github.com/openzfsonosx/openzfs/issues/127) during large zfs send/receive operations
