@@ -22,7 +22,7 @@ As of this writing, there are reports of stability issues with OpenZFS in OS X (
 
 I've been running OpenZFSonOSX for > 5 years, and never encountered instability up until now, and this only under specific circumstances.
 
-More specifically, only the target MacOS machine is affected (the host sending snapshots, also running MacOS, is fine, buts znapzend obviously fails). A workaround is to set the cache to none, as follows, on the target (i.e. backup) OS X zpool:
+More specifically, only the target MacOS machine is affected (the host sending snapshots, also running MacOS, is fine, but znapzend obviously fails). A workaround is to set the cache to none, as follows, on the target (i.e. backup) OS X zpool:
 
 `zfs set primarycache=none <pool>`
 
