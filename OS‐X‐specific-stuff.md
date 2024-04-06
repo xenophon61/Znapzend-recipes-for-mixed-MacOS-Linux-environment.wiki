@@ -15,12 +15,14 @@ In scripts running under MacOS, including the znapzend setups, this is the comma
 
 
 **Trouble with MacOS targets (OpenZFSonOSX)**
-As of this writing, there are some issues with OpenZFS in OS X (currently [version](https://openzfsonosx.org/wiki/Downloads) 2.2.2 for Sonoma), that may cause severe trouble, as outlined below
+As of this writing, there are reports of stability issues with OpenZFS in OS X (currently [version](https://openzfsonosx.org/wiki/Downloads) 2.2.2 for Sonoma), that may cause severe trouble, as outlined below
 
 - user space [freezes and slowdowns](https://openzfsonosx.org/forum/viewtopic.php?f=26&t=3757&start=30)
 - [kernel panics](https://github.com/openzfsonosx/openzfs/issues/127) during large zfs send/receive operations
 
-In my case, the target MacOS machine is affected (the host sending snapshots, also running MacOS, is fine, buts znapzend obviously fails). A workaround is to set the cache to none, as follows, on the target (i.e. backup) OS X zpool:
+I've been running OpenZFSonOSX for > 5 years, and never encountered instability up until now, and this only under specific circumstances.
+
+More specifically, only the target MacOS machine is affected (the host sending snapshots, also running MacOS, is fine, buts znapzend obviously fails). A workaround is to set the cache to none, as follows, on the target (i.e. backup) OS X zpool:
 
 `zfs set primarycache=none <pool>`
 
