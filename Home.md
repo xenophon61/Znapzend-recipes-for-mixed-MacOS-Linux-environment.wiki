@@ -10,7 +10,7 @@ All machines are current in terms of OS, ZFS versions and such.
 
 Usage notes:
 
-- the MacOS target can also serve as a standalone workstation, as its zpool is case-insensitive
+- the MacOS target can also be used as a standalone workstation, as its zpool is case-insensitive (and serves as directly-attached storage)
 
 - the Proxmox zpool, however, was created back in 2019 using the (default) case-sensitivity feature enabled
 
