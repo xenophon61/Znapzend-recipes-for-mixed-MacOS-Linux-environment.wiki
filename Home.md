@@ -3,7 +3,7 @@ Welcome to the Znapzend-recipes-for-mixed-MacOS-Linux-environment wiki!
 My setup is as follows:
 
 - a MacOS workstation [A] currently running Sonoma, with OpenZFSonOSX and a `Homebrew` install of `znapzend`
-- a remote MacOS computer [B], again with OpenZFSonOSX, with a directly-attached backup `zpool`, but also a full-fledged Sonoma workstation
+- a remote MacOS computer [B], again with OpenZFSonOSX, with a directly-attached `zpool` for backups, but also serving as a full-fledged Sonoma workstation
 - a Proxmox server [C], with a 6-disk raidz2, serving as backup (also presenting Samba and AFP shares via an Ubuntu VM)
 
 All machines are current in terms of OS, ZFS versions and such.
