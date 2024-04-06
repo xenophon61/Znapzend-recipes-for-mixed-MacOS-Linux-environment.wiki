@@ -18,7 +18,7 @@ It's probably best to clean things up, by removing the keys. This should be done
 
 `ssh-keygen -f ~/.ssh/known_hosts -R [localhostname]`
 
-Then, recreate the key, say as root:
+Then, recreate the key, say as root, but also under the user running znapzend:
 
 
 `sh-3.2# ssh-keygen -t ed25519`
