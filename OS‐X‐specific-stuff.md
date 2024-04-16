@@ -27,3 +27,5 @@ More specifically, only a target MacOS machine is affected (the host sending sna
 `zfs set primarycache=none <pool>`
 
 `zfs set secondarycache=none <zpool>`
+
+(the default is "all" for both)
