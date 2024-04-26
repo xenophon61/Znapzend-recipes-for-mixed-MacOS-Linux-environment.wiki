@@ -29,3 +29,12 @@ More specifically, only a target MacOS machine is affected (the host sending sna
 `zfs set secondarycache=none <zpool>`
 
 (the default is "all" for both)
+
+
+**Addendum 26-Apr-24**
+Was NOT able to resolve the instability with OpenZFSonOSX 2.2.2 at the receiving machine: znapzend transfers would freeze (hanged zfs recv -F process) and the Finder / Time Machine would become unresponsive.
+Shutdown also did not work (had to force shutdown with the power button) and the ensuing startup issued a "watchdog" process kernel panic.
+
+Downgrading the 2.2.0 (from the "Sonoma repack.dmg") resolved all issues! Things couldn't be smoother, and reverted to the default zfs primary/secondarycache=all.
+
+Hope this helps, and perhaps the upcoming 2.2.3 release will be OK.
