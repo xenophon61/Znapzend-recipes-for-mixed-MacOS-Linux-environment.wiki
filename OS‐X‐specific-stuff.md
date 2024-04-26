@@ -20,7 +20,7 @@ As of this writing, there are reports of stability issues with OpenZFS in OS X (
 - user space [freezes and slowdowns](https://openzfsonosx.org/forum/viewtopic.php?f=26&t=3757&start=30)
 - [kernel panics](https://github.com/openzfsonosx/openzfs/issues/127) during large zfs send/receive operations
 
-I've been running OpenZFSonOSX for > 5 years, and never encountered instability up until now, and this only under specific circumstances. ZFS sending to a Linux server (one of znapzend's destinations) proceeds without issue.
+I've been running OpenZFSonOSX for > 9 years, and never encountered instability up until now, and this only under specific circumstances. ZFS sending to a Linux server (one of znapzend's destinations) proceeds without issue.
 
 More specifically, only a target MacOS machine is affected (the host sending snapshots, also running MacOS, is fine, but znapzend obviously fails). A workaround is to set the cache to none, as follows, on the target (i.e. backup) OS X zpool:
 
