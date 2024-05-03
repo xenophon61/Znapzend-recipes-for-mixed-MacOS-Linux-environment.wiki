@@ -6,7 +6,7 @@ Trying to streamline znapzend deployment and eliminate instability with the rece
 - upgraded to OpenZFSonOSX 2.2.3 release candidate 4 (the [Catalina](https://openzfsonosx.org/forum/viewtopic.php?f=20&t=3878) .pkg)
 - stopped the daemon temporarily, with
 `sudo brew services stop znapzend`
-- edited the znapzend daemon .plist (see the procedure for the HomeBrew package [here](https://github.com/oetiker/znapzend/issues/638)), to include these optional features: compressed and SkipIntermediates
+- edited the znapzend daemon .plist (see the procedure for the HomeBrew package [here](https://github.com/oetiker/znapzend/issues/638)), to include these optional features: `compressed` and `SkipIntermediates`
 
 `<key>ProgramArguments</key>`
 
