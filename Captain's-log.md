@@ -13,7 +13,7 @@ May 3, 2024
 
 `		<string>--connectTimeout=120</string>`
 
-`		<string>--features=compressed,skipIntermediates</string>`
+`		<string>**--features=compressed,skipIntermediates**</string>`
 
 `		<string>--logto=/usr/local/var/log/znapzend/znapzend.log</string>`
 
