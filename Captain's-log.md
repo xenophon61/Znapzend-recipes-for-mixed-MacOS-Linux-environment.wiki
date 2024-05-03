@@ -3,7 +3,7 @@
 May 3, 2024
 - removed OpenCore Legacy Patcher
 - upgraded to OpenZFSonOSX 2.2.3 release candidate 4 (the Catalina .pkg)
-- edited the znapzend daemon .plist (see the procedure for the HomeBrew package here or here), to include these features
+- edited the znapzend daemon .plist (see the procedure for the HomeBrew package [here](https://github.com/oetiker/znapzend/issues/638)), to include these features
 
 `<key>ProgramArguments</key>`
 
@@ -20,6 +20,12 @@ May 3, 2024
 `</array>`
 
 
+- stopped the daemon temporarily, with
+`sudo brew services stop znapzend`
 - did a "service" run to update all datasets, using the --runonce command:
 
 `znapzend --features=compressed,skipIntermediates --runonce=<zfs dataset`
+
+- restarted the daemon with
+`sudo brew services start znapzend`
+
