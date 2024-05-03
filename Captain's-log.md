@@ -3,6 +3,8 @@
 ## May 3, 2024
 - removed OpenCore Legacy Patcher, because, in my experience, it introduces [instability](https://openzfsonosx.org/forum/viewtopic.php?f=26&t=3837)
 - upgraded to OpenZFSonOSX 2.2.3 release candidate 4 (the [Catalina](https://openzfsonosx.org/forum/viewtopic.php?f=20&t=3878) .pkg)
+- stopped the daemon temporarily, with
+`sudo brew services stop znapzend`
 - edited the znapzend daemon .plist (see the procedure for the HomeBrew package [here](https://github.com/oetiker/znapzend/issues/638)), to include these optional features: compressed and SkipIntermediates
 
 `<key>ProgramArguments</key>`
@@ -20,8 +22,6 @@
 `</array>`
 
 
-- stopped the daemon temporarily, with
-`sudo brew services stop znapzend`
 - did a "service" run to update all datasets, using the --runonce command:
 
 `znapzend --features=compressed,skipIntermediates --runonce=<zfs dataset`
