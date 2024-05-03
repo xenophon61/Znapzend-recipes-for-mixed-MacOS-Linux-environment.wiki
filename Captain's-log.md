@@ -1,9 +1,9 @@
-**Notes in reverse chronological order, trying to streamline znapzend deployment and eliminate hiccups**
+# **Notes in reverse chronological order, trying to streamline znapzend deployment and eliminate hiccups**
 
-May 3, 2024
+## May 3, 2024
 - removed OpenCore Legacy Patcher
 - upgraded to OpenZFSonOSX 2.2.3 release candidate 4 (the Catalina .pkg)
-- edited the znapzend daemon .plist (see the procedure for the HomeBrew package [here](https://github.com/oetiker/znapzend/issues/638)), to include these features
+- edited the znapzend daemon .plist (see the procedure for the HomeBrew package [here](https://github.com/oetiker/znapzend/issues/638)), to include these optional features: compressed and SkipIntermediates
 
 `<key>ProgramArguments</key>`
 
@@ -29,3 +29,10 @@ May 3, 2024
 - restarted the daemon with
 `sudo brew services start znapzend`
 
+## May 2, 2024
+
+- added these options in the sender's /etc/ssh/ssh_config:
+
+`# added April 29, 2024
+ServerAliveInterval 240
+ServerAliveCountMax 10`
