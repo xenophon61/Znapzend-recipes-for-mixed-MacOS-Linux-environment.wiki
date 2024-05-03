@@ -1,5 +1,5 @@
 # **Notes in reverse chronological order**
-Ttrying to streamline znapzend deployment and eliminate instability with the receiving OS X target
+Trying to streamline znapzend deployment and eliminate instability with the receiving OS X target (which was been a major issue with my OSX86 setup).
 
 ## May 3, 2024
 - removed OpenCore Legacy Patcher, because, in my experience, it introduces [instability](https://openzfsonosx.org/forum/viewtopic.php?f=26&t=3837)
