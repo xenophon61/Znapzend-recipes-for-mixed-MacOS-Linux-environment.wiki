@@ -1,7 +1,7 @@
 # **Notes in reverse chronological order, trying to streamline znapzend deployment and eliminate instability with the receiving OS X target**
 
 ## May 3, 2024
-- removed OpenCore Legacy Patcher
+- removed OpenCore Legacy Patcher, because, in my experience, it introduces [instability](https://openzfsonosx.org/forum/viewtopic.php?f=26&t=3837)
 - upgraded to OpenZFSonOSX 2.2.3 release candidate 4 (the Catalina .pkg)
 - edited the znapzend daemon .plist (see the procedure for the HomeBrew package [here](https://github.com/oetiker/znapzend/issues/638)), to include these optional features: compressed and SkipIntermediates
 
