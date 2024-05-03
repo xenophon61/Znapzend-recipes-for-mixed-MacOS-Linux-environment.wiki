@@ -40,3 +40,9 @@
 - commented out the following
 
 `#    SendEnv LANG LC_*`
+
+
+### OSX86-specific changes
+- [RestrictEvents.kext](https://github.com/acidanthera/RestrictEvents), with the `revblock=media` boot argument to disable `mediaanalysisd` process (probable source of instability)
+- the current boot arg is
+`alcid=12 debug=0x100 keepsyms=1 swd_panic=1 -ctrsmt -wegnoigpu revpatch=sbvmm revblock=pci,media  -mausiwol`
