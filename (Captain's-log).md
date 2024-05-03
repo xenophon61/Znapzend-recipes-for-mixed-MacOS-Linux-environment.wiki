@@ -25,7 +25,7 @@ Trying to streamline znapzend deployment and eliminate instability with the rece
 
 - did a "service" run to update all datasets, using the `--runonce` command:
 
-`znapzend --features=compressed,skipIntermediates --runonce=<zfs dataset`
+`znapzend --features=compressed,skipIntermediates --runonce=<znapzend source>`
 
 - restarted the daemon with
 `sudo brew services start znapzend`
