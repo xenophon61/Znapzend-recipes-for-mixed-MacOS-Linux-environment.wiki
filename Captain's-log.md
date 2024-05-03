@@ -1,4 +1,4 @@
-# **Notes in reverse chronological order, trying to streamline znapzend deployment and eliminate hiccups**
+# **Notes in reverse chronological order, trying to streamline znapzend deployment and eliminate instability with the receiving OS X target**
 
 ## May 3, 2024
 - removed OpenCore Legacy Patcher
@@ -33,6 +33,7 @@
 
 - added these options in the sender's /etc/ssh/ssh_config:
 
-`# added April 29, 2024
-ServerAliveInterval 240
-ServerAliveCountMax 10`
+`ServerAliveInterval 240`
+`ServerAliveCountMax 10`
+
+- added
