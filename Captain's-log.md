@@ -22,7 +22,7 @@
 `</array>`
 
 
-- did a "service" run to update all datasets, using the --runonce command:
+- did a "service" run to update all datasets, using the `--runonce` command:
 
 `znapzend --features=compressed,skipIntermediates --runonce=<zfs dataset`
 
