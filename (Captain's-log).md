@@ -1,6 +1,11 @@
 # **Notes in reverse chronological order**
 Trying to streamline znapzend deployment and eliminate instability with the receiving OS X target (which was been a major issue with my OSX86 setup).
 
+## May 7, 2024
+- installed the 2.2.3 release candidate version of OpenZFSonOSX, on both source and target
+- disabled Spotlight on the source datasets (had an `.mds` process-related kernel panic on the target, which mirrors the source settings)
+- the procedure to disable Spotlight is outlined [here](https://openzfsonosx.org/wiki/Stopping_Spotlight_etc._from_changing_ZFS_without_permission), by Lundman
+
 ## May 3, 2024
 - removed [OpenCore Legacy Patcher](https://github.com/dortania/OpenCore-Legacy-Patcher/releases), because, in my experience, it introduces [instability](https://openzfsonosx.org/forum/viewtopic.php?f=26&t=3837)
 - upgraded to OpenZFSonOSX 2.2.3 release candidate 4 (the [Catalina](https://openzfsonosx.org/forum/viewtopic.php?f=20&t=3878) .pkg)
