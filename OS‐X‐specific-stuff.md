@@ -12,6 +12,7 @@ In scripts running under MacOS, including the znapzend setups, this is the comma
 
 **Caffeinating the commands (znapzend and rsync)**
 
+(Under construction)
 
 
 **Trouble with MacOS targets (OpenZFSonOSX)**
