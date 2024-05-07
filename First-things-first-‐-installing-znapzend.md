@@ -23,3 +23,14 @@ should return a status of "0"
 `41833	0	homebrew.mxcl.znapzend`
 
 ## Alternative (and better) installation option: straight from the znapzend Github
+
+Download the git to your home folder, and then issue a `sudo su`
+
+`249  ZNAPVER=0.22.1
+  251  ./configure --prefix=/opt/znapzend-${ZNAPVER}
+  252  make
+  253  make install
+  254  ls -la /opt
+  255  znapzend -v
+  256  for x in /opt/znapzend-${ZNAPVER}/bin/*; do ln -fs ../../../$x /usr/local/bin/; done
+  258  znapzend --version`
