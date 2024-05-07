@@ -41,4 +41,6 @@ Hope this helps, and perhaps the upcoming 2.2.3 release will be OK.
 
 **Addendum, 7-May-24**
 - it appears that instability declares itself when Spotlight indexing on the source dataset is enabled (and brought over to the target)
-- one must disable Spotlight, as outlined in the OpenZFSonOSX wiki
+- one must disable Spotlight, as outlined in the OpenZFSonOSX [wiki](https://openzfsonosx.org/wiki/Stopping_Spotlight_etc._from_changing_ZFS_without_permission)
+- I've installed the release candidate of OpenZFSonOSX 2.2.3rc4, in both source and target machines, released the primary and secondary caches (both set to their default "all")
+- things appear to be running smoothly with these changes, which supercede the above advice
