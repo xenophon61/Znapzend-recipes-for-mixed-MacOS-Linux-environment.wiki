@@ -5,7 +5,7 @@ There are a couple of key points to keep in mind:
 - source datasets should (have been created) as _case-insensitive_
 - Spotlight indexing should _NOT_ be enabled, as per the procedure in the OpenZFSonOSX [wiki](https://openzfsonosx.org/wiki/Stopping_Spotlight_etc._from_changing_ZFS_without_permission); this is carried over to the target dataset. If Spotlight is enabled on the target, L2ARC balloons and zpool iostat numbers plummet, eventually leading to a system freeze/hang/kernel panic (`org.openzfsonosx.zfs` within the `mds_stores` process)
 
-## May 7, 2024
+### May 7, 2024
 - installed the 2.2.3 release candidate version of OpenZFSonOSX, on both source and target
 - removed Homebrew's version of znapzend (and perl)
 - installed znapzend from the Github page
@@ -41,7 +41,7 @@ There are a couple of key points to keep in mind:
 - restarted the daemon with
 `sudo brew services start znapzend`
 
-## May 2, 2024
+### May 2, 2024
 
 - added these options in the sender's `/etc/ssh/ssh_config`:
 
