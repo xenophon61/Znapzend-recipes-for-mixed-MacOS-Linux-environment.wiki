@@ -24,7 +24,7 @@ should return a status of "0"
 
 ## Alternative (and better) installation option: straight from the znapzend Github
 
-Download the git to your home folder, and then issue a `sudo su`
+Download the [git](https://github.com/oetiker/znapzend) to your home folder, and then issue a `sudo su`
 
 `ZNAPVER=0.22.1`
 
@@ -39,3 +39,6 @@ Download the git to your home folder, and then issue a `sudo su`
 `for x in /opt/znapzend-${ZNAPVER}/bin/*; do ln -fs ../../../$x /usr/local/bin/; done`
 
 `znapzend --version`
+
+
+Remember to check the section regarding [init](https://github.com/oetiker/znapzend/blob/master/init/README.md) scripts.
