@@ -27,9 +27,15 @@ should return a status of "0"
 Download the git to your home folder, and then issue a `sudo su`
 
 `ZNAPVER=0.22.1`
+
 `./configure --prefix=/opt/znapzend-${ZNAPVER}`
+
 `make`
+
 `make install`
+
 `ls -la /opt`
+
 `for x in /opt/znapzend-${ZNAPVER}/bin/*; do ln -fs ../../../$x /usr/local/bin/; done`
+
 `znapzend --version`
