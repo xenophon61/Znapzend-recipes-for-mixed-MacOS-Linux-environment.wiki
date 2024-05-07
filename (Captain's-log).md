@@ -1,6 +1,10 @@
 # **Notes in reverse chronological order**
 Trying to streamline znapzend deployment and eliminate instability with the receiving OS X target (which was been a major issue with my OSX86 setup).
 
+Remember a couple of key points
+- source datasets should (have been created) as case-insensitive
+- Spotlight indexing should _NOT_ be enabled, as per the procedure in the OpenZFSonOSX [wiki](https://openzfsonosx.org/wiki/Stopping_Spotlight_etc._from_changing_ZFS_without_permission); this is carried over to the target dataset. If Spotlight is enabled on the target, L2ARC balloons and zpool iostat numbers plummet, eventually leading to a system freeze/hang/kernel panic
+
 ## May 7, 2024
 - installed the 2.2.3 release candidate version of OpenZFSonOSX, on both source and target
 - removed Homebrew's version of znapzend (and perl)
