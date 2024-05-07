@@ -38,3 +38,7 @@ Shutdown also did not work (had to force shutdown with the power button) and the
 Downgrading to OpenZFSonOSX 2.2.0 (from the "Sonoma repack.dmg" [here](https://openzfsonosx.org/w/images/c/c2/OpenZFS_on_OS_X_2.2.0.REPACK.dmg)) resolved all issues! Things couldn't be smoother, and reverted to the default `zfs primary/secondarycache=all`.
 
 Hope this helps, and perhaps the upcoming 2.2.3 release will be OK.
+
+**Addendum, 7-May-24**
+- it appears that instability declares itself when Spotlight indexing on the source dataset is enabled (and brought over to the target)
+- one must disable Spotlight, as outlined in the OpenZFSonOSX wiki
