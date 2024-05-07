@@ -8,7 +8,7 @@ There are a couple of key points to keep in mind:
 ### May 7, 2024
 - installed the 2.2.3 release candidate version of OpenZFSonOSX, on both source and target
 - removed Homebrew's version of znapzend (and perl)
-- installed znapzend from the Github page
+- installed znapzend from the Github page (and used the vanilla daemon, without special --features)
 - _disabled Spotlight_ on the source datasets (had an `.mds` process-related kernel panic on the target, which mirrors the source settings)
 - the procedure to disable Spotlight is outlined [here](https://openzfsonosx.org/wiki/Stopping_Spotlight_etc._from_changing_ZFS_without_permission), by Lundman
 
