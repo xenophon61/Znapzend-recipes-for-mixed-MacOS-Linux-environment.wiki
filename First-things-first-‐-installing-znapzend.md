@@ -43,8 +43,12 @@ Download the [git](https://github.com/oetiker/znapzend) to your home folder, and
 
 Remember to check the section regarding [init](https://github.com/oetiker/znapzend/blob/master/init/README.md) scripts. For OS X one must use the launchd procedure as follows:
 
-`xenophoncosteas@Altair87 ~ % sudo launchctl unload /Library/LaunchDaemons/org.znapzend.plist`
-`xenophoncosteas@Altair87 ~ % sudo launchctl list | grep znap`
-`xenophoncosteas@Altair87 ~ % sudo launchctl load -w /Library/LaunchDaemons/org.znapzend.plist`
-`xenophoncosteas@Altair87 ~ % sudo launchctl list | grep znap`
+`~ % sudo launchctl unload /Library/LaunchDaemons/org.znapzend.plist`
+
+`~ % sudo launchctl list | grep znap`
+
+`~ % sudo launchctl load -w /Library/LaunchDaemons/org.znapzend.plist`
+
+`~ % sudo launchctl list | grep znap`
+
 `31477	0	org.znapzend`
