@@ -14,7 +14,7 @@ There are a couple of key points to keep in mind:
 
                 `<string>--connectTimeout=120</string>`
 
-                `<string>**--features=compressed,oracleMode**</string>`
+                `<string>--features=compressed,oracleMode</string>`
 
         `</array>`
 
