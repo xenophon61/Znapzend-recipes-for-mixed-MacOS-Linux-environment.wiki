@@ -18,7 +18,7 @@ There are a couple of key points to keep in mind:
 
         `</array>`
 
-- edited all backup jobs with strategically placed caffeinate and killall caffeinate commands (the source machine should sleep properly)
+- edited all backup jobs to include strategically placed `caffeinate` and `killall caffeinate` commands (the source machine should sleep properly, and so should the target)
 
 ### May 7, 2024
 - installed the 2.2.3 release candidate version of OpenZFSonOSX, on both source and target
