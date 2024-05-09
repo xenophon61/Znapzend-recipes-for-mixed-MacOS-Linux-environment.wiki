@@ -9,13 +9,9 @@ There are a couple of key points to keep in mind:
 - changed the daemon (in /Library/LaunchDaemons), to include the following features:
 
        <array>
-
                 <string>/opt/znapzend-0.22.1/bin/znapzend</string>
-
                 <string>--connectTimeout=120</string>
-
                 <string>--features=compressed,oracleMode</string>
-
       </array>
 
 - edited all backup jobs to include strategically placed `caffeinate` and `killall caffeinate` commands (the source machine should sleep properly, and so should the target)
