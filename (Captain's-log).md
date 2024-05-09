@@ -52,6 +52,7 @@ There are a couple of key points to keep in mind:
 - added these options in the sender's `/etc/ssh/ssh_config`:
 
 `ServerAliveInterval 240`
+
 `ServerAliveCountMax 10`
 
 - commented out the following
