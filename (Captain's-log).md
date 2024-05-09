@@ -26,6 +26,8 @@ More changes:
 
 `sudo zfs set secondarycache=metadata`
 
+(as per this [post](https://github.com/openzfsonosx/openzfs/issues/127), unclear whether related or not)
+
 
 ### May 8, 2024
 - changed the daemon (in /Library/LaunchDaemons), to include the following features:
