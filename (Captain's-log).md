@@ -5,6 +5,20 @@ There are a couple of key points to keep in mind:
 - source datasets, upon zpool creation, should be _case-insensitive_
 - Spotlight indexing should _NOT_ be enabled, as per the procedure in the OpenZFSonOSX [wiki](https://openzfsonosx.org/wiki/Stopping_Spotlight_etc._from_changing_ZFS_without_permission); this is carried over to the target dataset. If Spotlight is enabled on the target, L2ARC balloons and `zpool iostat` statistics plummet, eventually culminating into a system freeze/hang/kernel panic (`org.openzfsonosx.zfs` within the `mds_stores` process)
 
+### May 9, 2024
+More changes:
+- added the following to the `/etc/ssh/ssh_config` file, to issue a `caffeinate` command when a ssh connection is started (credit goes to this amazing blog [post](https://carrollgroup.wordpress.com/2019/06/12/caffeinate-your-ssh/)
+
+`PermitLocalCommand yes`
+`LocalCommand caffeinate -w $PPID &`
+
+- simplified the backup jobs (removed "strategically placed" `caffeinate` commands
+- saw zfs recv -F hangs after the above settings, so added
+
+`sudo zfs set primarycache=metadata`
+`sudo zfs set secondarycache=metadata`
+
+
 ### May 8, 2024
 - changed the daemon (in /Library/LaunchDaemons), to include the following features:
 
