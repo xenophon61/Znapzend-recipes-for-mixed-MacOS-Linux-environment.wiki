@@ -32,17 +32,12 @@ There are a couple of key points to keep in mind:
 
 `<key>ProgramArguments</key>`
 
-`	<array>`
-
-`		<string>/usr/local/opt/znapzend/bin/znapzend</string>`
-
-`		<string>--connectTimeout=120</string>`
-
-`		<string>--features=compressed,skipIntermediates</string>`
-
-`		<string>--logto=/usr/local/var/log/znapzend/znapzend.log</string>`
-
-`</array>`
+	<array>
+		<string>/usr/local/opt/znapzend/bin/znapzend</string>
+		<string>--connectTimeout=120</string>
+		<string>--features=compressed,skipIntermediates</string>
+		<string>--logto=/usr/local/var/log/znapzend/znapzend.log</string>
+</array>
 
 
 - did a "service" run to update all datasets, using the `--runonce` command:
@@ -56,9 +51,8 @@ There are a couple of key points to keep in mind:
 
 - added these options in the sender's `/etc/ssh/ssh_config`:
 
-`ServerAliveInterval 240`
-
-`ServerAliveCountMax 10`
+ServerAliveInterval 240
+ServerAliveCountMax 10
 
 - commented out the following
 
