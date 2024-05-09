@@ -28,7 +28,7 @@ More changes:
 
 
 
-- changed the backup jobs to "recursive:off"
+- changed the backup jobs to `"recursive:off"`
 
 ### May 8, 2024
 - changed the daemon (in /Library/LaunchDaemons), to include the following features:
