@@ -14,9 +14,10 @@ More changes:
 `LocalCommand caffeinate -w $PPID &`
 
 - simplified the backup jobs (removed "strategically placed" `caffeinate` commands
-- saw zfs recv -F hangs after the above settings, so added
+- saw `zfs recv -F` hangs after the above settings, so added
 
 `sudo zfs set primarycache=metadata`
+
 `sudo zfs set secondarycache=metadata`
 
 
