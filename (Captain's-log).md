@@ -20,14 +20,15 @@ More changes:
 `LocalCommand caffeinate -w $PPID &`
 
 - simplified the backup jobs (removed "strategically placed" `caffeinate` commands
-- saw `zfs recv -F` hangs after the above settings, so added
+- saw `zfs recv -F` hangs after the above settings, so added*
 
 `sudo zfs set primarycache=metadata`
 
 `sudo zfs set secondarycache=metadata`
 
-(as per this [post](https://github.com/openzfsonosx/openzfs/issues/127), unclear whether related or not)
+*(as per this [post](https://github.com/openzfsonosx/openzfs/issues/127), unclear whether related or not)
 
+- changed the backup jobs to "recursive:off"
 
 ### May 8, 2024
 - changed the daemon (in /Library/LaunchDaemons), to include the following features:
