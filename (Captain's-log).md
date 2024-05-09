@@ -10,6 +10,7 @@ More changes:
 - added the following to the `/etc/ssh/ssh_config` file, to issue a `caffeinate` command when a ssh connection is started (credit goes to this amazing blog [post](https://carrollgroup.wordpress.com/2019/06/12/caffeinate-your-ssh/)
 
 `PermitLocalCommand yes`
+
 `LocalCommand caffeinate -w $PPID &`
 
 - simplified the backup jobs (removed "strategically placed" `caffeinate` commands
