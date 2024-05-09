@@ -7,6 +7,12 @@ There are a couple of key points to keep in mind:
 
 ### May 9, 2024
 More changes:
+- the daemon is configured as follows:
+
+		<string>/opt/znapzend-0.22.1/bin/znapzend</string>
+		<string>--connectTimeout=120</string>
+		<string>--features=oracleMode,skipIntermediates</string>
+
 - added the following to the `/etc/ssh/ssh_config` file, to issue a `caffeinate` command when a ssh connection is started (credit goes to this amazing blog [post](https://carrollgroup.wordpress.com/2019/06/12/caffeinate-your-ssh/)
 
 `PermitLocalCommand yes`
