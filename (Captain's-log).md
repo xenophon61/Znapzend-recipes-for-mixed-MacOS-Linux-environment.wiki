@@ -5,9 +5,11 @@ There are a couple of key points to keep in mind:
 - source datasets, upon zpool creation, should be _case-insensitive_
 - Spotlight indexing should _NOT_ be enabled, as per the procedure in the OpenZFSonOSX [wiki](https://openzfsonosx.org/wiki/Stopping_Spotlight_etc._from_changing_ZFS_without_permission); this is carried over to the target dataset. If Spotlight is enabled on the target, L2ARC balloons and `zpool iostat` statistics plummet, eventually culminating into a system freeze/hang/kernel panic (`org.openzfsonosx.zfs` within the `mds_stores` process)
 
+Addendum: Spotlight can be active, provided the datasets have the zfs `readonly` flag set (see below).
+
 
 ### May 18, 2024
-- updated to Sonoma 14.5 (host and destination)
+- updated to Sonoma 14.5 (host and destination) and re-enabled Spotlight
 - of note, the `PermitUserEnvironment` flag in the destination `/etc/ssh/sshd_config` was reset to default (!), so must be re-enabled; otherwise, znapzend will throw "`zfs command could not be found`" errors
 - total rethink of the approach, as there had been a serious, obvious (in retrospect) design error: the target datasets in the MacOS destination were active, i.e. allowed interaction, unlike the Linux server datasets which were for backup purposes only
 - for this reason, znapzend's destination on an active MacOS workstation should have the zfs `readonly` flag set; this allows proper `zfs send/receives` and snapshot management; other solutions (e.g. setting `atime=off`) simply don't work
