@@ -9,6 +9,10 @@ There are a couple of key points to keep in mind:
 ### May 18, 2024
 - updated to Sonoma 14.5 (host and destination)
 - of note, the `PermitUserEnvironment` flag in the destination `/etc/ssh/sshd_config` was reset to default (!), so must re-enable; otherwise, znapzend will throw "zfs command could not be found" errors
+- total rethink of the approach, as there had been a serious, obvious (in retrospect) design error: the target datasets in the MacOS destination were active, i.e. allowed interaction, unlike the Linux server datasets which were for backup purposes only
+- for this reason, znapzend's destination on an active MacOS workstation should have the zfs readonly flag set; this allows proper zfs send/receives and snapshot management
+- as for actually using the target datasets on the MacOS workstation, one simply has to clone them, which permits full read-write access
+- a simple AppleScript is provided in the repo (but must be modified, as the dataset names are hardcoded
 
 ### May 9, 2024
 More changes:
