@@ -5,6 +5,11 @@ There are a couple of key points to keep in mind:
 - source datasets, upon zpool creation, should be _case-insensitive_
 - Spotlight indexing should _NOT_ be enabled, as per the procedure in the OpenZFSonOSX [wiki](https://openzfsonosx.org/wiki/Stopping_Spotlight_etc._from_changing_ZFS_without_permission); this is carried over to the target dataset. If Spotlight is enabled on the target, L2ARC balloons and `zpool iostat` statistics plummet, eventually culminating into a system freeze/hang/kernel panic (`org.openzfsonosx.zfs` within the `mds_stores` process)
 
+
+May 18, 2024### 
+- updated to Sonoma 14.5 (host and destination)
+- of note, the `PermitUserEnvironment` flag in the destination `/etc/ssh/sshd_config` was reset to default (!), so must re-enable; otherwise, znapzend will throw "zfs command could not be found" errors
+
 ### May 9, 2024
 More changes:
 - the daemon is configured as follows:
