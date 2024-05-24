@@ -13,9 +13,10 @@ In scripts running under MacOS, including the znapzend setups, this is the comma
 **Caffeinating the commands (znapzend and rsync)**
 
 - this is not necessary
-- if the ssh connection (initiated by znapzend) times out for any reason, one can simply edit the .ssh/config file and include (under Host *)
+- if the ssh connection (initiated by znapzend) times out for any reason, one can simply edit the `.ssh/config` file and include (under Host *)
 
 `PermitLocalCommand yes
+
 LocalCommand caffeinate -w $PPID &`
 
 
