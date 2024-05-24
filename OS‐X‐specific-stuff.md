@@ -19,4 +19,8 @@ In scripts running under MacOS, including the znapzend setups, this is the comma
 
 `LocalCommand caffeinate -w $PPID &`
 
+**Applescript to automate clone creation**
+The rationale for this is as follows: znapzend can only update `readonly` zfs datasets on a live MacOS target (i.e. not strictly a backup server). To allow for actual editing, one must first create a clone.
+
+The easiest way to do this is via an Applescript, with an embedded shell script.
 
