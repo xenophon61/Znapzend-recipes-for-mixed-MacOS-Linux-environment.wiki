@@ -8,6 +8,12 @@ There are a couple of key points to keep in mind:
 Addendum: Spotlight can be active, provided the datasets have the zfs `readonly` flag set (see below).
 
 
+### May 24, 2024
+- good news: everything is working!
+- the main MacOS machine sends four backup jobs via znapzend, to the (`zfs set readonly`) target pool
+- a simple **Applescript** creates a read/write `zfs clone`, with full interaction; running it again will update the clone from the latest znapzend backup
+- znapzend keeps on hugging along
+
 ### May 18, 2024
 - updated to Sonoma 14.5 (host and destination) and re-enabled Spotlight
 - of note, the `PermitUserEnvironment` flag in the destination `/etc/ssh/sshd_config` was reset to default (!), so must be re-enabled; otherwise, znapzend will throw "`zfs command could not be found`" errors
