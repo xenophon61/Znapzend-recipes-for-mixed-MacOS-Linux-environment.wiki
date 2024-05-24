@@ -24,3 +24,7 @@ The rationale for this is as follows: znapzend can only update `readonly` zfs da
 
 The easiest way to do this is via an Applescript, with an embedded shell script.
 
+```console
+$ cat Clone.sh
+```
+
