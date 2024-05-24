@@ -16,7 +16,7 @@ Usage notes:
 
 - if one was to `zfs send` from the Proxmox machine, the target zpool would have its case-sensitivity flag reset to case-sensitive (and thus essentially become unreadable to MacOS clients, at least as direct-attached storage)
 
-- the flowchart is as follows: [A] backups to [B] and [C]; [B] can actually use the zpool directly, e.g. edit photos and essentially use the ephemeral copy (actually, a `zfs clone`) of data from [A]; [C] is just for archival purposes, but can also serve Samba shares in the local network
+- the flowchart is as follows: [A] backups to [B] and [C]; [B] can actually use the zpool directly, e.g. edit photos and essentially use the ephemeral copy (actually, a `zfs clone`) of data from [A]; [C] is just for archival purposes, but can also serve Samba shares in the local network, as well as `rsync` some datasets not present in [A] to [B]
 
 
 Acknowledgements:
