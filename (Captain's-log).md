@@ -1,11 +1,9 @@
 # **Notes in reverse chronological order**
-Trying to streamline znapzend deployment and eliminate instability with the receiving OS X target (which was been a major issue with my OSX86 setup).
+Trying to streamline znapzend deployment.
 
 There are a couple of key points to keep in mind:
 - source datasets, upon zpool creation, should be _case-insensitive_
-- Spotlight indexing should _NOT_ be enabled, as per the procedure in the OpenZFSonOSX [wiki](https://openzfsonosx.org/wiki/Stopping_Spotlight_etc._from_changing_ZFS_without_permission); this is carried over to the target dataset. If Spotlight is enabled on the target, L2ARC balloons and `zpool iostat` statistics plummet, eventually culminating into a system freeze/hang/kernel panic (`org.openzfsonosx.zfs` within the `mds_stores` process)
-
-Addendum: Spotlight can be active, provided the datasets have the zfs `readonly` flag set (see below).
+- the target datasets on the MacOS daily-driver machine have the zfs `readonly` flag set (see below).
 
 
 ### May 24, 2024
