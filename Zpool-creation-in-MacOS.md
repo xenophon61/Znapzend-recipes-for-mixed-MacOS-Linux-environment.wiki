@@ -1,4 +1,4 @@
-The key issue revolves around the "_casesensitivity_" feature, which is NOT compatible with MacOS ― the pool is mounted as "HFS+ (case-sensitive)" and is essentially unusable.
+The key issue revolves around the `casesensitivity` feature, which is NOT compatible with MacOS ― the pool is mounted as "HFS+ (case-sensitive)" and is essentially unusable.
 
 **Creating a pool in MacOS** that is cross-platform-compatible (using spinning disks) should resemble this:
 
@@ -15,6 +15,8 @@ Then, enable some OSX-specific features as follows (as root):
 `zfs set com.apple.mimic=hfs [pool name]`
 
 `zfs set com.apple.devdisk=on [pool name]`
+
+If the target zpool resides on a workstation machine, i.e. must be readable on the desktop, then one should enable the `zfs readonly` flag. The reason for this is that otherwise znapzend will not be able to reliably update a live zpool, resulting in major instability. For read/write access to the datasets, one can create a clone (use the Applescript provided in the repo for guidance)
 
 
 Now, let's set some [properties](https://github.com/oetiker/znapzend) required by znapzend, irrespective whether it's the sending or receiving machine:
