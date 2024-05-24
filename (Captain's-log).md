@@ -11,7 +11,7 @@ Addendum: Spotlight can be active, provided the datasets have the zfs `readonly`
 ### May 24, 2024
 - good news: everything is working!
 - the main MacOS machine sends four backup jobs via znapzend, to the (`zfs set readonly`) target pool
-- a simple **Applescript** creates a read/write `zfs clone`, with full interaction; running it again will update the clone from the latest znapzend backup
+- a simple **Applescript** creates four read/write `zfs clone`s, with full editing ability; running it again will update the clone from the latest znapzend backup
 - znapzend keeps on hugging along
 
 ### May 18, 2024
