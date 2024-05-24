@@ -24,7 +24,48 @@ The rationale for this is as follows: znapzend can only update `readonly` zfs da
 
 The easiest way to do this is via an Applescript, with an embedded shell script.
 
-```console
-$ cat Clone.sh
+```zsh
+❯ cat ~/Desktop/Clone-executable.sh
+#!/bin/bash
+#
+# Prepare for work on the target dataset!
+# name of zpool = "Kenya"
+# (runs as root)
+#
+
+#osascript -e 'tell app "Finder" to display dialog "Cloning zfs datasets"'
+
+/usr/local/zfs/bin/zfs destroy kenya/eAtreio-clone
+/usr/local/zfs/bin/zfs destroy kenya/PACS-clone
+/usr/local/zfs/bin/zfs destroy kenya/darkroom-clone
+
+exit_code=$?
+#echo $exit_code
+
+#
+# first, parse the zfs snapshot list to find the most recent one
+#
+	cmd="$(/usr/local/zfs/bin/zfs list -t snapshot kenya/eAtreio | tail -n 1 )"
+		result=$(echo $cmd)
+		snappy=${result%% *}
+	echo $snappy ": created clone"
+
+#
+# create a clone
+#
+	/usr/local/zfs/bin/zfs clone $snappy kenya/eAtreio-clone
+
+
+        cmd="$(/usr/local/zfs/bin/zfs list -t snapshot kenya/PACS | tail -n 1 )"
+                result=$(echo $cmd)
+                snappy=${result%% *}
+        echo $snappy ": created clone"
+        /usr/local/zfs/bin/zfs clone $snappy kenya/PACS-clone
+
+        cmd="$(/usr/local/zfs/bin/zfs list -t snapshot kenya/darkroom | tail -n 1 )"
+                result=$(echo $cmd)
+                snappy=${result%% *}
+        echo $snappy ": created clone"
+        /usr/local/zfs/bin/zfs clone $snappy kenya/darkroom-clone
 ```
 
