@@ -27,7 +27,7 @@ should return a status of "0"
 Download the [git](https://github.com/oetiker/znapzend) to your home folder, and then issue a `sudo su`
 
 ```zsh
-# ZNAPVER=0.22.
+# ZNAPVER=0.22.1
 # ./configure --prefix=/opt/znapzend-${ZNAPVER}
 # make
 # make install
