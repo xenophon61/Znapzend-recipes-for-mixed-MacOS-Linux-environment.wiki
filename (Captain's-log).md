@@ -11,6 +11,7 @@ There are a couple of key points to keep in mind:
 - the main MacOS machine sends four backup jobs via znapzend, to the (`zfs set readonly`) target pool
 - a simple **Applescript** creates four read/write `zfs clone`s, with full editing ability; running it again will update the clone from the latest znapzend backup
 - znapzend keeps on hugging along
+- this has been achieved by rethinking the approach, as outlined in the previous note
 
 ### May 18, 2024
 - updated to Sonoma 14.5 (host and destination) and re-enabled Spotlight
