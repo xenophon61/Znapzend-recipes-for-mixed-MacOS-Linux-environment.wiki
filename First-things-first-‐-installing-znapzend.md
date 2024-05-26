@@ -36,21 +36,6 @@ Download the [git](https://github.com/oetiker/znapzend) to your home folder, and
 # znapzend --version
 ```
 
-`ZNAPVER=0.22.1`
-
-`./configure --prefix=/opt/znapzend-${ZNAPVER}`
-
-`make`
-
-`make install`
-
-`ls -la /opt`
-
-`for x in /opt/znapzend-${ZNAPVER}/bin/*; do ln -fs ../../../$x /usr/local/bin/; done`
-
-`znapzend --version`
-
-
 Remember to check the section regarding [init](https://github.com/oetiker/znapzend/blob/master/init/README.md) scripts. For OS X one must use the launchd procedure as follows:
 
 `~ % sudo launchctl unload /Library/LaunchDaemons/org.znapzend.plist`
