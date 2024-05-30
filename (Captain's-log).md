@@ -7,11 +7,12 @@ There are a couple of key points to keep in mind:
 
 
 ### May 30, 2024
-
 Regarding the zfs datasets that are updated using rsync (from a Proxmox server):
-- set atime=on
-- updated the crontab rsync command as follows:
-
+- set `atime=on`
+- updated the crontab `rsync` command as follows:
+```zsh
+0 5 * * Mon /usr/sbin/etherwake -i enp6s0 ax:ax:5x:bx:7x:bx && /usr/sbin/etherwake  -i enp6s0 ax:ax:5x:bx:7x:by && sleep 10 && /usr/bin/rsync -a --log-file=/var/log/rsync-logs/"$(date +\%F_\%I_\%M)"log.txt --delete  --exclude='.DocumentRevisions-V*' --exclude='.fseventsd' --exclude='.metadata_never_index' --exclude='.Spotlight-V*' --exclude='.Trashes'  /zpoolname/datasetname/ user@macostarget.local:/Volumes/zpoolosx/zfsdataset
+```
 
 
 ### May 24, 2024
