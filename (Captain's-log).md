@@ -7,7 +7,7 @@ There are a couple of key points to keep in mind:
 
 
 ### May 30, 2024
-Regarding the zfs datasets that are updated using rsync (from a Proxmox server):
+Regarding the zfs datasets that are updated using `rsync` (from a Proxmox server), and not znapzend:
 - set `atime=on`
 - updated the crontab `rsync` command as follows:
 ```zsh
