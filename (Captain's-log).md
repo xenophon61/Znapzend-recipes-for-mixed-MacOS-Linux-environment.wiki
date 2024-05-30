@@ -6,6 +6,14 @@ There are a couple of key points to keep in mind:
 - the target datasets on the MacOS daily-driver machine have the zfs `readonly` flag set (see below).
 
 
+### May 30, 2024
+
+Regarding the zfs datasets that are updated using rsync (from a Proxmox server):
+- set atime=on
+- updated the crontab rsync command as follows:
+
+
+
 ### May 24, 2024
 - good news: everything is working!
 - the main MacOS machine sends four backup jobs via znapzend, to the (`zfs set readonly`) target pool
