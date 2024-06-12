@@ -1,6 +1,6 @@
 # Running a script on the destination, to check (and return) a control condition
 
-This is relevant to the `presendcmdfail` feature, allowing the znapzend backup plan to check for a condition and, depending on the result, proceed or abort the transfer.
+This is relevant to the `skipOnPreSendCmdFail` optional daemon feature, allowing the znapzend backup plan to check for a condition and, depending on the result, proceed or abort the transfer.
 
 Here's a sample excerpt, checking for hung `zfs recv` processes
 
