@@ -12,3 +12,39 @@ dst_b_plan=1weeks=>1days,1months=>1days
 dst_b_precmd=/usr/bin/ssh -A username@destinationserver "/Users/username/DontZEND.sh"
 dst_b_pstcmd=off
 ```
+
+And here's the control script
+
+```zfs
+❯ cat DontZEND.sh
+#!/bin/bash
+# check to see if there is a pending zfs recv process
+#
+
+check_zfs_recv()
+{
+/usr/bin/pgrep -fl 'zfs recv'
+myvar=$?
+let myvar+=-1
+
+echo -n "[" $myvar "]  " >> dont.log
+date >> dont.log
+echo "------------------------------------------------------------------------------------" >> dont.log
+arcstat >> dont.log
+pgrep -fl 'zfs recv' >>  dont.log
+echo "------------------------------------------------------------------------------------" >> dont.log
+
+# May 18, 2024 - set to readony, will only log and return suxess
+#
+#  exit $myvar
+exit 0
+
+# 0 = no zfs recv running
+# any other = block znapzend at host
+}
+
+check_zfs_recv
+
+
+echo “This line will not be printed”
+```
