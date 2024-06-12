@@ -48,3 +48,42 @@ Remember to check the section regarding [init](https://github.com/oetiker/znapze
 `~ % sudo launchctl list | grep znap`
 
 `31477	0	org.znapzend`
+
+## The znapzend daemon plist
+
+```zfs
+> cat /Library/LaunchDaemons/org.znapzend.plist
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>PATH</key>
+		<string>/usr/local/zfs/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+	</dict>
+	<key>KeepAlive</key>
+	<dict>
+		<key>Crashed</key>
+		<false/>
+	</dict>
+	<key>Label</key>
+	<string>org.znapzend</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/opt/znapzend-0.22.1/bin/znapzend</string>
+		<string>--connectTimeout=120</string>
+		<string>--skipOnPreSendCmdFail</string>
+		<string>--features=oracleMode</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>StandardErrorPath</key>
+	<string>/var/log/org.znapzend.stderr</string>
+	<key>StandardOutPath</key>
+	<string>/var/log/org.znapzend.stdout</string>
+	<key>ThrottleInterval</key>
+	<integer>30</integer>
+</dict>
+</plist>
+```
