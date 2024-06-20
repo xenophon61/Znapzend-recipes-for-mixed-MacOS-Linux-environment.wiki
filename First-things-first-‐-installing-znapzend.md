@@ -49,6 +49,19 @@ Remember to check the section regarding [init](https://github.com/oetiker/znapze
 
 `31477	0	org.znapzend`
 
+## System Preferences:Security to allow full disk access for the following
+```
+/bin/sh
+/bin/zsh
+
+/usr/bin/ssh
+/usr/local/zfs/bin/zed
+/usr/local/zfs/bin/zfs
+/usr/local/bin/znapzend
+```
+
+Otherwise, running the LaunchDaemon will throw a `255` error.
+
 ## The znapzend daemon plist
 
 ```zfs
