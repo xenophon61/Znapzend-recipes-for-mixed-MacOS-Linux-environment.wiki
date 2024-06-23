@@ -1,3 +1,16 @@
+# Waking up a destination machine using WOL
+
+The most transparent way to wake up a target MacOS system for znapzend transfers, is to edit the `~/.ssh/config` file on the host. The rationale is to inject a WOL command whenever `ssh` (i.e. the znapzend daemon) tries to access the destination system.
+
+Here's an excerpt
+
+```
+user@host-iMac ~ % cat ~/.ssh/config
+Match host destination.local exec "/usr/local/bin/wakeonlan ax:ax:5x:bx:7x:bx &"
+```
+
+Obviously, the `wakeonlan` command must be installed as outlined previously.
+
 # Running a script on the destination, to check (and return) a control condition
 
 This is relevant to the `skipOnPreSendCmdFail` optional daemon feature, allowing the znapzend backup plan to check for a condition and, depending on the result, proceed or abort the transfer.
