@@ -115,3 +115,4 @@ More changes:
 - the current boot arg is:
 `alcid=12 debug=0x100 keepsyms=1 swd_panic=1 -ctrsmt -wegnoigpu revpatch=sbvmm revblock=pci,media  -mausiwol`
 - unplugged the port running IntelMausi.kext, and used the 2.5Gb port in the AsRock Z690M-ITXax motherboard, along with the [LucyRTL8125Ethernet](https://dortania.github.io/OpenCore-Install-Guide/ktext.html#ethernet) driver
+- June 23, 2024 update: could not get the 2.5Gb Ethernet port to wake-on-lan, so we're back using IntelMausi on the Intel port
