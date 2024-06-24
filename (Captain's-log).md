@@ -5,6 +5,14 @@ There are a couple of key points to keep in mind:
 - source datasets, upon zpool creation, should be _case-insensitive_
 - the target datasets on the MacOS daily-driver machine have the zfs `readonly` flag set (see below).
 
+### June 24, 2024
+Updated the crontab on a Proxmox server for rsync backups as follows:
+
+```
+/usr/sbin/etherwake -i enp6s0 ax:ax:5x:bx:7x:bx && /usr/sbin/etherwake  -i enp6s0 ax:ax:5x:bx:7x:bx && sleep 1 && /usr/bin/rsync -a --no-perms --no-owner --no-group --log-file=/var/log/rsync-devo/"$(date +\%F_\%I_\%M)"_datasetname.txt --delete  --exclude='.DocumentRevisions-V*' --exclude='.AppleDouble' --exclude='.fseventsd' --exclude='.metadata_never_index' --exclude='.Spotlight-V*' --exclude='.Trashes' --exclude='.TemporaryItems'  /zpoolname/datasetname/ username@macos_destination.local:/Volumes/zpooltarget/datasetname
+```
+
+The changes include: some logging
 
 ### May 30, 2024
 Regarding the zfs datasets that are updated using `rsync` (from a Proxmox server), and not znapzend:
