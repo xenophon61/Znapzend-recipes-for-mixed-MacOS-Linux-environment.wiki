@@ -49,7 +49,31 @@ sudo launchctl unload /Library/LaunchDaemons/org.znapzend.plist
 
 Note: after startup, the znapzend daemon fails to load properly (launchctl error code 255). Have not been able to figure out the cause, and resorted to manually running the commands to load it.
 
+## /etc/ssh/ssh_config excerpt
+```
+# added April 29, 2024
+ServerAliveInterval 240
+ServerAliveCountMax 10
+
+# added March, 2024
+HostkeyAlgorithms +ssh-rsa
+PubkeyAcceptedAlgorithms +ssh-rsa
+
+# May 8, 2024
+PermitLocalCommand yes
+
+Host (MacOStarget).local
+Hostname (MacOStarget).local
+PubKeyAuthentication yes
+# added May 21, 2024 (znapzend man-in-the-middle errors otherwise, possiibly
+#
+StrictHostKeyChecking no
+
+# added May 23, 2024
+IdentityFile /var/root/.ssh/id_ed25519
+SendEnv LANG LC_*
+```
 
 # Linux source machine (Proxmox VE)
 
-# MacOS target machine
+# (MacOStarget).local - MacOS target machine
