@@ -1,6 +1,7 @@
 (as of late July, 2024)
 
-# the znapzend daemon at /Library/LaunchDaemons:
+# MacOS source machine
+## the znapzend daemon at /Library/LaunchDaemons:
 ```
 > cat /Library/LaunchDaemons/org.znapzend.plist
 <?xml version="1.0" encoding="UTF-8"?>
@@ -47,3 +48,8 @@ sudo launchctl unload /Library/LaunchDaemons/org.znapzend.plist
 ```
 
 Note: after startup, the znapzend daemon fails to load properly (launchctl error code 255). Have not been able to figure out the cause, and resorted to manually running the commands to load it.
+
+
+# Linux source machine (Proxmox VE)
+
+# MacOS target machine
