@@ -96,6 +96,13 @@ PubKeyAuthentication yes
 #
 StrictHostKeyChecking no
 IdentityFile /Users/<my-user-name>/.ssh/id_ed25519
+
+# added May 17, 2024
+SendEnv LANG LC_*
+# when disabled, what happens? ZNAPZENDZTATZ THROWS LANG_ ERRORS!
+
+PermitLocalCommand yes
+LocalCommand caffeinate -w $PPID &
 ```
 
 # (Linuxtarget).local machine (Proxmox VE)
