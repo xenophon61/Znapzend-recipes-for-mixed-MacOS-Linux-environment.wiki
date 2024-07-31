@@ -1,0 +1,101 @@
+(as of late July, 2024)
+
+# MacOS source machine
+## the znapzend daemon at /Library/LaunchDaemons:
+```
+> cat /Library/LaunchDaemons/org.znapzend.plist
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>PATH</key>
+		<string>/usr/local/zfs/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+	</dict>
+	<key>KeepAlive</key>
+	<dict>
+		<key>Crashed</key>
+		<false/>
+	</dict>
+	<key>Label</key>
+	<string>org.znapzend</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/opt/znapzend-0.22.1/bin/znapzend</string>
+		<string>--connectTimeout=512</string>
+		<string>--features=oracleMode,compressed</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>StandardErrorPath</key>
+	<string>/var/log/org.znapzend.stderr</string>
+	<key>StandardOutPath</key>
+	<string>/var/log/org.znapzend.stdout</string>
+	<key>ThrottleInterval</key>
+	<integer>30</integer>
+</dict>
+</plist>
+```
+
+Commands to invoke and stop the daemon
+
+```
+sudo launchctl load -w /Library/LaunchDaemons/org.znapzend.plist
+> sudo launchctl list | grep znap
+49960	0	org.znapzend
+sudo launchctl unload /Library/LaunchDaemons/org.znapzend.plist
+```
+
+Note: after startup, the znapzend daemon fails to load properly (launchctl error code 255). Have not been able to figure out the cause, and resorted to manually running the commands to load it.
+
+## /etc/ssh/ssh_config excerpt
+```
+# added April 29, 2024
+ServerAliveInterval 240
+ServerAliveCountMax 10
+# added March, 2024
+HostkeyAlgorithms +ssh-rsa
+PubkeyAcceptedAlgorithms +ssh-rsa
+# May 8, 2024
+PermitLocalCommand yes
+Host (MacOStarget).local
+Hostname (MacOStarget).local
+PubKeyAuthentication yes
+# added May 21, 2024 (znapzend man-in-the-middle errors otherwise, possiibly
+#
+StrictHostKeyChecking no
+# added May 23, 2024
+IdentityFile /var/root/.ssh/id_ed25519
+SendEnv LANG LC_*
+```
+
+## ~/.ssh/config
+Only relevant information shown
+
+```
+Match host (MacOStarget).local exec "/usr/local/bin/wakeonlan ax:ax:5x:bx:7x:bx &"
+#ServerAliveInterval 120
+Host (Linuxtarget).local
+Hostname (Linuxtarget).local
+User <my-user-name>
+PubKeyAuthentication yes
+IdentityFile /Users/<my-user-name>/.ssh/id_linuxtarget
+Host (MacOStarget).local
+Hostname (MacOStarget).local
+User <my-user-name>
+PubKeyAuthentication yes
+# added May 21, 2024 (znapzend man-in-the-middle errors otherwise, possiibly
+#
+StrictHostKeyChecking no
+IdentityFile /Users/<my-user-name>/.ssh/id_ed25519
+# added May 17, 2024
+SendEnv LANG LC_*
+# when disabled, what happens? ZNAPZENDZTATZ THROWS LANG_ ERRORS!
+PermitLocalCommand yes
+LocalCommand caffeinate -w $PPID &
+```
+
+# (Linuxtarget).local machine (Proxmox VE)
+
+# (MacOStarget).local
