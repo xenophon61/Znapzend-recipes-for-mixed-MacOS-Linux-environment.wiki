@@ -97,7 +97,7 @@ LocalCommand caffeinate -w $PPID &
 ```
 
 # (Linuxtarget).local machine (Proxmox VE)
-Serves as a znapzend target, but also as an rsync source via a crontab schedule
+Serves as a `znapzend` target, but also as an `rsync` source via a `crontab` schedule
 ## ssh environment
 ```
 /etc/ssh/ssh_config.d/100_(MacOStarget).conf
@@ -117,5 +117,11 @@ A sample crontab entry; note that a /var/log/rsync-devo folder has been created 
 ❯ cat ~/.ssh/environment
 PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/usr/local/zfs/bin
 
+❯ cat /etc/ssh/sshd_config | more
 
+# added spring 2024, had to reset post Sonoma 14.5 update!
+PermitUserEnvironment yes
+TCPKeepAlive yes
+ClientAliveInterval 0
+ClientAliveCountMax 3
 ```
