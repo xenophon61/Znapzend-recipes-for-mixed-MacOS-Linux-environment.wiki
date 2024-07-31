@@ -112,6 +112,7 @@ A sample `crontab` entry; note that a `/var/log/rsync-devo` folder has been crea
 ```
 
 # (MacOStarget).local
+This is the machine that accepts `ssh` (i.e. `znapzend`) and `rsync` transfers.
 ## environment for ssh and sshd
 ```
 ❯ cat ~/.ssh/environment
