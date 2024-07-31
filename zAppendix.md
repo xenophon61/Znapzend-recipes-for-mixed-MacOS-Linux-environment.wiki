@@ -105,7 +105,7 @@ Serves as a `znapzend` target, but also as an `rsync` source via a `crontab` sch
 Match host (MacOStarget).local exec "/usr/sbin/etherwake -i enp6s0 ax:ax:5x:bx:7x:bx  -b (MacOStarget).local && sleep 20 &"
 ```
 ## crontab for rsync
-A sample crontab entry; note that a /var/log/rsync-devo folder has been created for log files.
+A sample `crontab` entry; note that a `/var/log/rsync-devo` folder has been created for log files.
 
 ```
 0 2 * * Thu /usr/bin/rsync --timeout=256  -a --no-perms --no-owner --no-group --log-file=/var/log/rsync-devo/"$(date +\%F_\%I_\%M)"_share_name.txt --delete  --exclude='.DocumentRevisions-V*' --exclude='.AppleDouble' --exclude='.fseventsd' --exclude='.metadata_never_index' --exclude='.Spotlight-V*' --exclude='.Trashes' --exclude='.TemporaryItems' --rsync-path=/usr/local/bin/rsync  /<zpool name>/<zfs directory>/ <username>@(MacOStarget).local:/Volumes/<zpool destination>/<zfs dataset>
