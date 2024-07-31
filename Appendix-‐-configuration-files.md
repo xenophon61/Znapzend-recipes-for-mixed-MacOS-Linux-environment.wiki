@@ -74,6 +74,30 @@ IdentityFile /var/root/.ssh/id_ed25519
 SendEnv LANG LC_*
 ```
 
-# Linux source machine (Proxmox VE)
+## ~/.ssh/config
+Only relevant information shown
 
-# (MacOStarget).local - MacOS target machine
+```
+Match host (MacOStarget).local exec "/usr/local/bin/wakeonlan ax:ax:5x:bx:7x:bx &"
+
+
+#ServerAliveInterval 120
+Host (Linuxtarget).local
+Hostname (Linuxtarget).local
+User <my-user-name>
+PubKeyAuthentication yes
+IdentityFile /Users/<my-user-name>/.ssh/id_linuxtarget
+
+Host (MacOStarget).local
+Hostname (MacOStarget).local
+User <my-user-name>
+PubKeyAuthentication yes
+# added May 21, 2024 (znapzend man-in-the-middle errors otherwise, possiibly
+#
+StrictHostKeyChecking no
+IdentityFile /Users/<my-user-name>/.ssh/id_ed25519
+```
+
+# (Linuxtarget).local machine (Proxmox VE)
+
+# (MacOStarget).local
