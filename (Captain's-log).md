@@ -5,6 +5,13 @@ There are a couple of key points to keep in mind:
 - source datasets, upon zpool creation, should be _case-insensitive_
 - the target datasets on the MacOS daily-driver machine have the zfs `readonly` flag set (see below).
 
+### July 31, 2024
+Everything is set up properly, and works as intended.
+- the source and target MacOS computers are in different apartments, with two individual FritzBox! routers: one main, and one attached as a wireless bridge (in a so-called "Mesh"), with an ethernet connection to the target (to provide wake-on-lan)
+- ssh setup is complete, for passwordless login and with WOL capability
+- rsync also works, had some difficulty with stalls over wifi
+- znapzend obviously works
+
 ### June 24, 2024
 Updated the crontab on a Proxmox server for rsync backups as follows:
 
