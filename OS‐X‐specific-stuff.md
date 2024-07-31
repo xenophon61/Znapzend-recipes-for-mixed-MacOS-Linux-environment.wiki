@@ -11,8 +11,16 @@ In scripts running under MacOS, including the znapzend setups, this is the comma
 
 `/usr/local/bin/wakeonlan [target MAC address]`
 
+## updated rsync using Homebrew
+- the native `rsync` provided by MacOS is a 2.6.x version
+- one should use Homebrew to install a modern 3.x version (now located at `/usr/local/bin/rsync`)
+- include that in `rsync` commands run at the source machine (both MacOS and Linux)
 
-**Caffeinating the commands (znapzend and rsync)**
+## allow Full Disk Access for all components
+- this includes the shell (`sh` and `zsh`), along with the `znapzend` executables but also the Homebrew version of `rsync`
+
+
+**Caffeinating the commands (znapzend and rsync) if necessary**
 
 - this is not strictly necessary
 - if the ssh connection (initiated by znapzend) times out for any reason, one can simply edit the `.ssh/config` file and include (under Host *), as [per](https://carrollgroup.wordpress.com/2019/06/12/caffeinate-your-ssh/) here
