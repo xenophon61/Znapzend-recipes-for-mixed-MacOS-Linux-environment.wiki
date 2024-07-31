@@ -98,13 +98,13 @@ LocalCommand caffeinate -w $PPID &
 
 # (Linuxtarget).local machine (Proxmox VE)
 Serves as a znapzend target, but also as an rsync source via a crontab schedule
-
+## ssh environment
 ```
 /etc/ssh/ssh_config.d/100_(MacOStarget).conf
 
 Match host (MacOStarget).local exec "/usr/sbin/etherwake -i enp6s0 ax:ax:5x:bx:7x:bx  -b (MacOStarget).local && sleep 20 &"
 ```
-
+## crontab for rsync
 A sample crontab entry; note that a /var/log/rsync-devo folder has been created for log files.
 
 ```
@@ -112,3 +112,10 @@ A sample crontab entry; note that a /var/log/rsync-devo folder has been created 
 ```
 
 # (MacOStarget).local
+## environment for ssh and sshd
+```
+❯ cat ~/.ssh/environment
+PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/usr/local/zfs/bin
+
+
+```
