@@ -126,3 +126,5 @@ TCPKeepAlive yes
 ClientAliveInterval 0
 ClientAliveCountMax 3
 ```
+
+Regarding these settings, check this [reference](https://bobcares.com/blog/rsync-timeout-server-not-responding/) if rsync throws i/o errors, and adjust accordingly.
