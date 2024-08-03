@@ -131,3 +131,5 @@ ClientAliveCountMax 3
 ```
 
 Regarding these settings, check this [reference](https://bobcares.com/blog/rsync-timeout-server-not-responding/) if rsync throws i/o errors, and adjust accordingly.
+
+Regarding `rsync`: the source machine should include this flag to prevent sleep: `--rsync-path="/usr/bin/caffeinate -i /usr/local/bin/rsync"` in, say, crontabs.
