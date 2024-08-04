@@ -111,7 +111,7 @@ A sample `crontab` entry; note that a `/var/log/rsync-devo` folder has been crea
 0 2 * * Thu /usr/bin/rsync --timeout=256  -a --no-perms --no-owner --no-group --log-file=/var/log/rsync-devo/"$(date +\%F_\%I_\%M)"_share_name.txt --delete  --exclude='.DocumentRevisions-V*' --exclude='.AppleDouble' --exclude='.fseventsd' --exclude='.metadata_never_index' --exclude='.Spotlight-V*' --exclude='.Trashes' --exclude='.TemporaryItems' --rsync-path="/usr/bin/caffeinate -i /usr/local/bin/rsync"  /<zpool name>/<zfs directory>/ <username>@(MacOStarget).local:/Volumes/<zpool destination>/<zfs dataset>
 ```
 
-Of note, the `--rsync-path="/usr/bin/caffeinate -i /usr/local/bin/rsync"` component keeps the MacOS target machine awake during the `rsync` transfer, and is VERY important.
+Of note, the `--rsync-path="/usr/bin/caffeinate -i /usr/local/bin/rsync"` component keeps the MacOS target machine awake during the `rsync` transfer, and is VERY important. This assumes a Homebrew install of `rsync`, rather than the built-in MacOS command (which is an older version).
 
 
 # (MacOStarget).local
@@ -132,4 +132,4 @@ ClientAliveCountMax 3
 
 Regarding these settings, check this [reference](https://bobcares.com/blog/rsync-timeout-server-not-responding/) if rsync throws i/o errors, and adjust accordingly.
 
-Regarding `rsync` in, say, other machine's crontabs: the source machine should include this flag to prevent sleep: `--rsync-path="/usr/bin/caffeinate -i /usr/local/bin/rsync"`.
+Regarding `rsync` in, say, other machine's crontabs: the source machine should include this flag to prevent sleep: `--rsync-path="/usr/bin/caffeinate -i /usr/local/bin/rsync"`. This assumes a Homebrew install of `rsync`, rather than the built-in MacOS command (which is an older version).
