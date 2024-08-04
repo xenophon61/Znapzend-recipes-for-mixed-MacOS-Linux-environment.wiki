@@ -130,6 +130,6 @@ ClientAliveInterval 0
 ClientAliveCountMax 3
 ```
 
-Regarding these settings, check this [reference](https://bobcares.com/blog/rsync-timeout-server-not-responding/) if rsync throws i/o errors, and adjust accordingly.
+Check this [reference](https://bobcares.com/blog/rsync-timeout-server-not-responding/) if rsync throws i/o errors, and adjust accordingly.
 
 Regarding `rsync` in, say, other machine's crontabs: the source machine should include this flag to prevent sleep: `--rsync-path="/usr/bin/caffeinate -i /usr/local/bin/rsync"`. This assumes a Homebrew install of `rsync`, rather than the built-in MacOS command (which is an older version).
