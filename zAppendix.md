@@ -38,7 +38,7 @@ The network environment, as of August, 2024 - configuration files for ssh
 </plist>
 ```
 
-Commands to invoke and stop the daemon
+### Commands to invoke and stop the daemon
 
 ```
 sudo launchctl load -w /Library/LaunchDaemons/org.znapzend.plist
