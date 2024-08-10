@@ -136,7 +136,7 @@ Regarding `rsync` in, say, other machine's crontabs: the source machine should i
 
 ## tweaks to prevent sleep during ssh and rsync
 
-Sometimes, despite appropriate configuration of the `sshd` server daemon, the MacOS target sleeps during zfs or rsync transfers (via ssh). This can be overcome by introducing the following steps:
+Sometimes, despite appropriate configuration of the `sshd` server daemon, the MacOS target sleeps during `zfs` or `rsync` transfers (via `ssh`). This can be overcome by introducing the following:
 
 - first, create a local script (and chmod +x it), as follows
 ```
