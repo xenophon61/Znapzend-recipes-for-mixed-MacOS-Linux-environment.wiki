@@ -158,7 +158,7 @@ fi
 # source https://unix.stackexchange.com/questions/526848/ssh-forcecommand-for-shell-while-keeping-regular-login-and-remote-command-execut
 ```
 
-- then, add this entry at the end of /etc/ssh/sshd_config
+- then, add this entry at the end of `/etc/ssh/sshd_config`
 
 ```
 #Match User anoncvs
