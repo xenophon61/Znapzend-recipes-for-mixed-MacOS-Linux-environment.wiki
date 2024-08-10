@@ -133,3 +133,40 @@ ClientAliveCountMax 3
 Check this [reference](https://bobcares.com/blog/rsync-timeout-server-not-responding/) if rsync throws i/o errors, and adjust accordingly.
 
 Regarding `rsync` in, say, other machine's crontabs: the source machine should include this flag to prevent sleep: `--rsync-path="/usr/bin/caffeinate -i /usr/local/bin/rsync"`. This assumes a Homebrew install of `rsync`, rather than the built-in MacOS command (which is an older version).
+
+## tweaks to prevent sleep during ssh and rsync
+
+Sometimes, despite appropriate configuration of the `sshd` server daemon, the MacOS target sleeps during zfs or rsync transfers (via ssh). This can be overcome by introducing the following steps:
+
+- first, create a local script (and chmod +x it), as follows
+```
+cat /usr/local/bin/sshd_caffeinate
+#! /bin/bash
+
+if [[ -n $SSH_ORIGINAL_COMMAND ]] # command given, so run it
+then
+# exec /bin/bash -c "$SSH_ORIGINAL_COMMAND"
+    exec /bin/bash -c "/usr/bin/caffeinate -i $SSH_ORIGINAL_COMMAND"
+else # no command, so interactive login shell
+#    exec bash -il
+    exec /bin/zsh -il
+
+fi
+
+#
+# Added August 10, 2024
+# source https://unix.stackexchange.com/questions/526848/ssh-forcecommand-for-shell-while-keeping-regular-login-and-remote-command-execut
+```
+
+- then, add this entry at the end of /etc/ssh/sshd_config
+
+```
+#Match User anoncvs
+#       X11Forwarding no
+#       AllowTcpForwarding no
+#       PermitTTY no
+#       ForceCommand cvs server
+        ForceCommand /usr/local/bin/sshd_caffeinate
+```
+
+That should prevent the target sleeping, as the `caffeinate` command is invoked during all `ssh` connections (non-interactive ones, obviously).
