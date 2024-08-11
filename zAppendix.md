@@ -151,8 +151,6 @@ then
 #exec /bin/bash -c "/usr/bin/caffeinate -i $SSH_ORIGINAL_COMMAND"
 exec /bin/bash -c "/usr/bin/caffeinate -s $SSH_ORIGINAL_COMMAND"
 
-#exec /bin/bash -c "/usr/bin/caffeinate -i $SSH_ORIGINAL_COMMAND &"
-#exec /bin/bash -c "/usr/bin/caffeinate -i $SSH_ORIGINAL_COMMAND"
 #exec /bin/bash -c "echo $SSH_ORIGINAL_COMMAND >> /usr/local/var/log/sshd_caffe_bucks.txt"
 
 
