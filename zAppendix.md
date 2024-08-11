@@ -146,15 +146,22 @@ cat /usr/local/bin/sshd_caffeinate
 if [[ -n $SSH_ORIGINAL_COMMAND ]] # command given, so run it
 then
 # exec /bin/bash -c "$SSH_ORIGINAL_COMMAND"
-    exec /bin/bash -c "/usr/bin/caffeinate -i $SSH_ORIGINAL_COMMAND"
+#    exec /usr/bin/caffeinate -i '/bin/bash -c $SSH_ORIGINAL_COMMAND'
+
+#exec /bin/bash -c "/usr/bin/caffeinate -i $SSH_ORIGINAL_COMMAND"
+exec /bin/bash -c "/usr/bin/caffeinate -s $SSH_ORIGINAL_COMMAND"
+
+#exec /bin/bash -c "/usr/bin/caffeinate -i $SSH_ORIGINAL_COMMAND &"
+#exec /bin/bash -c "/usr/bin/caffeinate -i $SSH_ORIGINAL_COMMAND"
+#exec /bin/bash -c "echo $SSH_ORIGINAL_COMMAND >> /usr/local/var/log/sshd_caffe_bucks.txt"
+
+
 else # no command, so interactive login shell
 #    exec bash -il
     exec /bin/zsh -il
 
 fi
 
-#
-# Added August 10, 2024
 # source https://unix.stackexchange.com/questions/526848/ssh-forcecommand-for-shell-while-keeping-regular-login-and-remote-command-execut
 ```
 
@@ -167,6 +174,16 @@ fi
 #       PermitTTY no
 #       ForceCommand cvs server
         ForceCommand /usr/local/bin/sshd_caffeinate
+```
+
+as well as edit the following:
+```
+#
+MaxSessions 100
+#
+# enabled Aug 11, 2024
+#
+MaxStartups 10:30:100
 ```
 
 That should prevent the target sleeping, as the `caffeinate` command is invoked during all `ssh` connections (non-interactive ones, obviously).
