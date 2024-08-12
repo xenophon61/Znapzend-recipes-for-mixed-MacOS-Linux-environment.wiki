@@ -184,4 +184,4 @@ MaxSessions 100
 MaxStartups 10:30:100
 ```
 
-That should prevent the target sleeping, as the `caffeinate` command is invoked during all `ssh` connections (non-interactive ones, obviously).
+That should prevent the target sleeping, as the `caffeinate -s` command is invoked during all `ssh` connections (non-interactive ones, obviously). For some reason, the `-i` argument as outlined in the man page does not work.
