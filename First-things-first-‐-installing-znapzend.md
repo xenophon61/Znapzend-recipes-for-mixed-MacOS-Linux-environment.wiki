@@ -85,9 +85,8 @@ Otherwise, running the LaunchDaemon will throw a `255` error.
 	<key>ProgramArguments</key>
 	<array>
 		<string>/opt/znapzend-0.22.1/bin/znapzend</string>
-		<string>--connectTimeout=120</string>
-		<string>--skipOnPreSendCmdFail</string>
-		<string>--features=oracleMode</string>
+		<string>--connectTimeout=512</string>
+		<string>--features=oracleMode,compressed</string>
 	</array>
 	<key>RunAtLoad</key>
 	<true/>
