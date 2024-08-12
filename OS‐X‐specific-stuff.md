@@ -17,7 +17,7 @@ In scripts running under MacOS, including the znapzend setups, this is the comma
 - include that in `rsync` commands run at the source machine (both MacOS and Linux)
 
 ## allow Full Disk Access for all components
-- this includes the shell (`sh` and `zsh`), along with the `znapzend` executables but also the Homebrew version of `rsync`
+- this includes the shell (`bash`, `sh` and `zsh`), along with the `znapzend` executables but also the Homebrew version of `rsync`
 
 
 **Caffeinating the commands (znapzend and rsync) if necessary**
