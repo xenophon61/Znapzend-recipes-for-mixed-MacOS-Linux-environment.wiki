@@ -5,6 +5,9 @@ There are a couple of key points to keep in mind:
 - source datasets, upon zpool creation, should be _case-insensitive_
 - the target datasets on the MacOS daily-driver machine have the zfs `readonly` flag set (see below).
 
+### August 12, 2024
+- added some /etc/sshd_condig settings and a script so that the target MacOS machine does not sleep during zfs and rsync transfers (it seems that they do not create a wake assertion as expected)
+
 ### July 31, 2024
 Everything is set up properly, and works as intended.
 - the source and target MacOS computers are in different apartments, with two individual FritzBox! routers: one main, and one attached as a wireless bridge (in a so-called "Mesh"), with an ethernet connection to the target (to provide wake-on-lan)
