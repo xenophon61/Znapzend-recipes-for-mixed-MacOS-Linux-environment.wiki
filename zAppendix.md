@@ -49,6 +49,8 @@ sudo launchctl unload /Library/LaunchDaemons/org.znapzend.plist
 
 Note: after startup, the znapzend daemon fails to load properly (launchctl error code 255). Have not been able to figure out the cause, and resorted to manually running the commands to load it after a system restart.
 
+Also keep in mind that installing `znapzend` via Homebrew is slightly different (and quite simpler, perhaps better?).
+
 ## /etc/ssh/ssh_config excerpt
 ```
 # added April 29, 2024
