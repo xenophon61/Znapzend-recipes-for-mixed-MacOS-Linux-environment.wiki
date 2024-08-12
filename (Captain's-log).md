@@ -6,7 +6,7 @@ There are a couple of key points to keep in mind:
 - the target datasets on the MacOS daily-driver machine have the zfs `readonly` flag set (see below).
 
 ### August 12, 2024
-- added some `/etc/sshd_config` settings and a `ForceCommand`  script so that the target MacOS machine does not sleep during `zfs` and `rsync` transfers (it seems that they do not create a wake assertion as one would expect)
+- added some `/etc/sshd_config` settings and a `ForceCommand`  script so that the target MacOS machine does not sleep during `zfs` and `rsync` transfers (it seems that they do not create a wake assertion as one would expect): refer to the zAppendix section
 
 ### July 31, 2024
 Everything is set up properly, and works as intended.
