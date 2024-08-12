@@ -1,4 +1,4 @@
-MacOS running Sonoma 14.4.1
+MacOS running Sonoma 14.6.1
 - [OpenZFSonOSX](https://openzfsonosx.org) version 2.2.2
 
 ## Homebrew install
@@ -22,7 +22,7 @@ should return a status of "0"
 
 `41833	0	homebrew.mxcl.znapzend`
 
-## Alternative (and better) installation option: straight from the znapzend Github
+## Alternative (and, perhaps, better) installation option: straight from the znapzend Github
 
 Download the [git](https://github.com/oetiker/znapzend) to your home folder, and then issue a `sudo su`
 
