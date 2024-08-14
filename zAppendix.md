@@ -128,7 +128,10 @@ PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin
 
 ❯ cat /etc/ssh/sshd_config.d/<macostarget>.conf | more
 
-# added spring 2024, had to reset post Sonoma 14.5 update!
+# Options set by macOS that differ from the OpenSSH defaults.
+UsePAM yes
+AcceptEnv LANG LC_*
+
 PermitUserEnvironment yes
 TCPKeepAlive yes
 ClientAliveInterval 0
