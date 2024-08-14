@@ -14,12 +14,11 @@ It's best to use disk IDs instead of diskX, and this can be accomplished by firs
 
 Then, enable some OSX-specific features as follows (as root):
 
-`zfs set com.apple.ignoreowner=on [pool name]`
-
-`zfs set com.apple.mimic=hfs [pool name]`
-
-`zfs set com.apple.devdisk=on [pool name]`
-
+```
+zfs set com.apple.ignoreowner=on [pool name]
+zfs set com.apple.mimic=hfs [pool name]
+zfs set com.apple.devdisk=on [pool name]
+```
 If the target zpool resides on a workstation machine, i.e. must be readable on the desktop, then one should enable the `zfs readonly` flag. The reason for this is that otherwise znapzend will not be able to reliably update a live zpool, resulting in major instability. For read/write access to the datasets, one can create a clone (use the Applescript provided in the repo for guidance)
 
 
