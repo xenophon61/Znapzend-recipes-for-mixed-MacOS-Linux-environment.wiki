@@ -123,7 +123,9 @@ This is the machine that accepts `ssh` (i.e. `znapzend`) and `rsync` transfers.
 ❯ cat ~/.ssh/environment
 PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/usr/local/zfs/bin
 
-❯ cat /etc/ssh/sshd_config | more
+**Important note**: Sonoma OS updates overwrite the `/etc/ssh/sshd_config` file with a default one. For this reason, it's best to specify the options listed below in a `.conf` file at the `/etc/ssh/sshd_config.d` directory (note it's "sshd" in the name, not "ssh").
+
+❯ cat /etc/ssh/sshd_config.d/<macostarget>.conf | more
 
 # added spring 2024, had to reset post Sonoma 14.5 update!
 PermitUserEnvironment yes
@@ -153,9 +155,6 @@ then
 #exec /bin/bash -c "/usr/bin/caffeinate -i $SSH_ORIGINAL_COMMAND"
 exec /bin/bash -c "/usr/bin/caffeinate -s $SSH_ORIGINAL_COMMAND"
 
-#exec /bin/bash -c "echo $SSH_ORIGINAL_COMMAND >> /usr/local/var/log/sshd_caffe_bucks.txt"
-
-
 else # no command, so interactive login shell
 #    exec bash -il
     exec /bin/zsh -il
@@ -165,7 +164,7 @@ fi
 # source https://unix.stackexchange.com/questions/526848/ssh-forcecommand-for-shell-while-keeping-regular-login-and-remote-command-execut
 ```
 
-- then, add this entry at the end of `/etc/ssh/sshd_config`
+- then, add this entry at the end of `/etc/ssh/sshd_config.d/<macostarget>.conf`
 
 ```
 #Match User anoncvs
