@@ -24,11 +24,10 @@ If the target zpool resides on a workstation machine, i.e. must be readable on t
 
 Now, let's set some [properties](https://github.com/oetiker/znapzend) required by znapzend, irrespective whether it's the sending or receiving machine:
 
-`zfs allow root compression,create,destroy,mount,mountpoint,receive,rollback,send,snapshot [pool name]`
-
-`zfs allow [user name] compression,create,destroy,mount,mountpoint,receive,rollback,send,snapshot [pool name]`
-
-
+```
+zfs allow root compression,create,destroy,mount,mountpoint,receive,rollback,send,snapshot [pool name]
+zfs allow [user name] compression,create,destroy,mount,mountpoint,receive,rollback,send,snapshot [pool name]
+```
 Should be all set. One can enable the `sharenfs` zpool property to automatically present nfs shares, but this will prevent the machine from sleeping (the nfsd daemon is responsible).
 
 
