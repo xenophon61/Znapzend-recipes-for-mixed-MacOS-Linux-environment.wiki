@@ -18,12 +18,10 @@ It's probably best to clean things up, by removing the keys. This should be done
 
 Then, recreate the key, say as root, but also under the user running znapzend:
 
-
-`sh-3.2# ssh-keygen -t ed25519`
-
-`sh-3.2# ssh-copy-id -i ~/.ssh/id_ed25519.pub [username]@[remotehost]`
-
-
+```
+sh-3.2# ssh-keygen -t ed25519
+sh-3.2# ssh-copy-id -i ~/.ssh/id_ed25519.pub [username]@[remotehost]
+```
 This procedure works nicely in MacOS Sonoma, for a remote Sonoma host.
 
 
