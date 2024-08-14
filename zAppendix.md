@@ -119,11 +119,12 @@ Of note, the `--rsync-path="/usr/bin/caffeinate -i /usr/local/bin/rsync"` compon
 # (MacOStarget).local
 This is the machine that accepts `ssh` (i.e. `znapzend`) and `rsync` transfers.
 ## environment for ssh and sshd
+
+**Important note**: Sonoma OS updates overwrite the `/etc/ssh/sshd_config` file with a default one. For this reason, it's best to specify the options listed below in a `.conf` file at the `/etc/ssh/sshd_config.d` directory (note it's "sshd" in the name, not "ssh").
+
 ```
 ❯ cat ~/.ssh/environment
 PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/usr/local/zfs/bin
-
-**Important note**: Sonoma OS updates overwrite the `/etc/ssh/sshd_config` file with a default one. For this reason, it's best to specify the options listed below in a `.conf` file at the `/etc/ssh/sshd_config.d` directory (note it's "sshd" in the name, not "ssh").
 
 ❯ cat /etc/ssh/sshd_config.d/<macostarget>.conf | more
 
