@@ -98,13 +98,27 @@ PermitLocalCommand yes
 LocalCommand caffeinate -w $PPID &
 ```
 
-# (Linuxtarget).local machine (Proxmox VE)
+# (Linux-znapzend_target-rsync_source).local machine (Proxmox VE)
 Serves as a `znapzend` target, but also as an `rsync` source via a `crontab` schedule
 ## ssh environment
 ```
 /etc/ssh/ssh_config.d/100_(MacOStarget).conf
 
 Match host (MacOStarget).local exec "/usr/sbin/etherwake -i enp6s0 ax:ax:5x:bx:7x:bx  -b (MacOStarget).local && sleep 20 &"
+```
+Actually, it's best to include this in the /etc/ssh/ssh_config file
+```
+cat /etc/ssh/ssh_config
+
+#
+#
+#
+Match host (MacOStarget).local exec "/usr/sbin/etherwake -i enp6s0 ax:ax:5x:bx:7x:bx  -b (MacOStarget).local && /usr/sbin/etherwake  -i enp6s0 ax:ax:5x:bx:7x:x0  -b (MacOStarget).local && sleep 16 & "
+# 
+ServerAliveInterval 240
+ServerAliveCountMax 10
+
+PermitLocalCommand yes
 ```
 ## crontab for rsync
 A sample `crontab` entry; note that a `/var/log/rsync-devo` folder has been created for log files.
