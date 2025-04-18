@@ -5,6 +5,15 @@ There are a couple of key points to keep in mind:
 - source datasets, upon zpool creation, should be _case-insensitive_
 - the target datasets on the MacOS daily-driver machine have the zfs `readonly` flag set (see below).
 
+### April 18, 2025 (Happy Easter)
+- there must be an "environment" file under ~/.ssh in a target MacOS machine for it to accept znapzend connections
+- here's what it may contain
+
+```
+PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/usr/local/zfs/bin
+
+```
+
 ### August 12, 2024
 - added some `/etc/sshd_config` settings and a `ForceCommand`  script so that the target MacOS machine does not sleep during `zfs` and `rsync` transfers (it seems that they do not create a wake assertion as one would expect): refer to the zAppendix section
 
