@@ -6,7 +6,7 @@ There are a couple of key points to keep in mind:
 - the target datasets on the MacOS daily-driver machine have the zfs `readonly` flag set (see below).
 
 ### April 18, 2025 (Happy Easter)
-## <target> MacOS
+## target MacOS
 - there must be an "environment" file under ~/.ssh in a target MacOS machine for it to accept znapzend connections
 - this way, an ssh environment (that includes $PATH) is provided when connecting
 - here's what it may contain
