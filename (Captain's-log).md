@@ -6,6 +6,7 @@ There are a couple of key points to keep in mind:
 - the target datasets on the MacOS daily-driver machine have the zfs `readonly` flag set (see below).
 
 ### April 18, 2025 (Happy Easter)
+## <target> MacOS
 - there must be an "environment" file under ~/.ssh in a target MacOS machine for it to accept znapzend connections
 - this way, an ssh environment (that includes $PATH) is provided when connecting
 - here's what it may contain
@@ -15,6 +16,25 @@ PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin
 
 ```
 Reference: [https://github.com/oetiker/znapzend/issues/327](https://github.com/oetiker/znapzend/issues/327) and [https://superuser.com/questions/1484960/set-path-when-ssh-into-macos](https://superuser.com/questions/1484960/set-path-when-ssh-into-macos)
+
+##<source> MacOS running znapzend
+
+The ~/.ssh/config should contain the following:
+
+```
+Match host <target-mac>.local exec "/usr/local/bin/wakeonlan f0:a0:10:80:10:60 &"
+
+Host <target-mac>.local
+Hostname <target-mac>.local
+User <username>
+PubKeyAuthentication yes
+StrictHostKeyChecking no
+IdentityFile /Users/<username>/.ssh/id_ed25519
+SendEnv LANG LC_*
+PermitLocalCommand yes
+LocalCommand caffeinate -w $PPID &
+
+```
 
 ### August 12, 2024
 - added some `/etc/sshd_config` settings and a `ForceCommand`  script so that the target MacOS machine does not sleep during `zfs` and `rsync` transfers (it seems that they do not create a wake assertion as one would expect): refer to the zAppendix section
