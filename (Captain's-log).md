@@ -17,7 +17,7 @@ PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin
 ```
 Reference: [https://github.com/oetiker/znapzend/issues/327](https://github.com/oetiker/znapzend/issues/327) and [https://superuser.com/questions/1484960/set-path-when-ssh-into-macos](https://superuser.com/questions/1484960/set-path-when-ssh-into-macos)
 
-##<source> MacOS running znapzend
+## host MacOS running znapzend
 
 The ~/.ssh/config should contain the following:
 
