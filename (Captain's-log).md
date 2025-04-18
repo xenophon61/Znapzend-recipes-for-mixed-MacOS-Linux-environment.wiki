@@ -13,6 +13,7 @@ There are a couple of key points to keep in mind:
 PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/usr/local/zfs/bin
 
 ```
+Reference: [https://github.com/oetiker/znapzend/issues/327](https://github.com/oetiker/znapzend/issues/327)
 
 ### August 12, 2024
 - added some `/etc/sshd_config` settings and a `ForceCommand`  script so that the target MacOS machine does not sleep during `zfs` and `rsync` transfers (it seems that they do not create a wake assertion as one would expect): refer to the zAppendix section
