@@ -17,7 +17,7 @@ PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin
 ```
 Reference: [https://github.com/oetiker/znapzend/issues/327](https://github.com/oetiker/znapzend/issues/327) and [https://superuser.com/questions/1484960/set-path-when-ssh-into-macos](https://superuser.com/questions/1484960/set-path-when-ssh-into-macos)
 
-Also: there should be a mechanism for caffeinating ssh connections, as follows
+- furthermore, there should be a mechanism for caffeinating ssh connections, as follows
 
 ```
 <username>@<target-mac> ~ % cat /etc/ssh/sshd_config.d/200-<target-mac>.conf
@@ -29,6 +29,7 @@ MaxStartups 10:30:100
 ForceCommand /usr/local/bin/sshd_caffeinate 
 
 ```
+Note that the "sshd_caffeinate" script is provided in the Appendix section.
 
 ## host MacOS running znapzend
 
