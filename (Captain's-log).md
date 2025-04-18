@@ -50,6 +50,16 @@ LocalCommand caffeinate -w $PPID &
 
 ```
 
+The (homebrew) daemon arguments in /Library/LauchDaemons are as follows (i.e. default):
+```
+	<key>ProgramArguments</key>
+	<array>
+		<string>/usr/local/opt/znapzend/bin/znapzend</string>
+		<string>--connectTimeout=120</string>
+		<string>--logto=/usr/local/var/log/znapzend/znapzend.log</string>
+	</array>
+
+```
 ### August 12, 2024
 - added some `/etc/sshd_config` settings and a `ForceCommand`  script so that the target MacOS machine does not sleep during `zfs` and `rsync` transfers (it seems that they do not create a wake assertion as one would expect): refer to the zAppendix section
 
