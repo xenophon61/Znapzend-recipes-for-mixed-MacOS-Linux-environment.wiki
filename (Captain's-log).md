@@ -5,6 +5,9 @@ There are a couple of key points to keep in mind:
 - source datasets, upon zpool creation, should be _case-insensitive_
 - the target datasets on the MacOS daily-driver machine have the zfs `readonly` flag set (see below).
 
+### Summer 2026
+- the main system runs Sequoia and the homebrew version of znapzend
+
 ### April 18, 2025 (Happy Easter)
 ## target MacOS
 - there must be an "environment" file under ~/.ssh in a target MacOS machine for it to accept znapzend connections
