@@ -7,6 +7,7 @@ There are a couple of key points to keep in mind:
 
 ### Summer 2026
 - the main system runs Sequoia and the homebrew version of znapzend
+- receiving targets are Tahoe
 
 ### April 18, 2025 (Happy Easter)
 ## target MacOS
