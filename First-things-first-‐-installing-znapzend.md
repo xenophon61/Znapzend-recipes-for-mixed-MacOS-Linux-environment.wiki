@@ -99,3 +99,46 @@ Otherwise, running the LaunchDaemon will throw a `255` error.
 </dict>
 </plist>
 ```
+
+## homebrew version of the above is as follows:
+
+```
+> cat /Library/LaunchDaemons/homebrew.mxcl.znapzend.plist
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>PATH</key>
+		<string>/usr/local/bin:/usr/local/sbin:/usr/bin:/bin:/usr/sbin:/sbin:/usr/local/zfs/bin</string>
+	</dict>
+	<key>KeepAlive</key>
+	<true/>
+	<key>Label</key>
+	<string>homebrew.mxcl.znapzend</string>
+	<key>LimitLoadToSessionType</key>
+	<array>
+		<string>Aqua</string>
+		<string>Background</string>
+		<string>LoginWindow</string>
+		<string>StandardIO</string>
+		<string>System</string>
+	</array>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/usr/local/opt/znapzend/bin/znapzend</string>
+		<string>--connectTimeout=120</string>
+		<string>--logto=/usr/local/var/log/znapzend/znapzend.log</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>StandardErrorPath</key>
+	<string>/usr/local/var/log/znapzend.err.log</string>
+	<key>StandardOutPath</key>
+	<string>/usr/local/var/log/znapzend.out.log</string>
+	<key>WorkingDirectory</key>
+	<string>/usr/local/var/run/znapzend</string>
+</dict>
+</plist>
+```
