@@ -6,6 +6,7 @@ There are a couple of key points to keep in mind:
 - the target datasets on the MacOS daily-driver machine have the zfs `readonly` flag set (see below).
 
 ### Summer 2026
+- installed the [Github version](https://github.com/openzfsonosx/openzfs-fork) of OpenZFS
 - the main system runs Sequoia and the homebrew version of znapzend
 - receiving targets are Tahoe
 
