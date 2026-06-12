@@ -54,6 +54,8 @@ Also keep in mind that installing `znapzend` via Homebrew is slightly different 
 sudo brew services start znapzend
 sudo brew services stop znapzend
 ```
+Starting in mid-2025, I've switched to the homebrew version.
+
 ## /etc/ssh/ssh_config excerpt
 ```
 # added April 29, 2024
