@@ -7,7 +7,8 @@ There are a couple of key points to keep in mind:
 
 ### Summer 2026
 - installed the [Github version](https://github.com/openzfsonosx/openzfs-fork) of OpenZFS
-- the main system runs Sequoia and the homebrew version of znapzend
+- the main system used to run Sequoia and the homebrew version of znapzend
+- as of August 11, 2026, it was upgraded to Tahoe 26.2; this was problematic and required installation of znapzend from source (see the installing page)
 - receiving targets are Tahoe
 
 ### April 18, 2025 (Happy Easter)
