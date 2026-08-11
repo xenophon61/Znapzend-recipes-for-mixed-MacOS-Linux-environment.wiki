@@ -22,20 +22,39 @@ should return a status of "0"
 
 `41833	0	homebrew.mxcl.znapzend`
 
-## Alternative (and, perhaps, better) installation option: straight from the znapzend Github
+Note, 11-Aug-26: for the life of me, I could not apply the fix mentioned above in order for the znapzend daemon to be able to locate the zfs command. Removed the brew version of znapzend and switched to installation from source (currently 0.23.6)
+
+## Installation from source, straight from the znapzend Github: this was required for Tahoe
 
 Download the [git](https://github.com/oetiker/znapzend) to your home folder, and then issue a `sudo su`
 
 ```zsh
-# ZNAPVER=0.22.1
+# ZNAPVER=0.23.6
+# wget https://github.com/oetiker/znapzend/releases/download/v${ZNAPVER}/znapzend-${ZNAPVER}.tar.gz
+# tar zxvf znapzend-${ZNAPVER}.tar.gz
+# cd znapzend-${ZNAPVER}
 # ./configure --prefix=/opt/znapzend-${ZNAPVER}
 # make
 # make install
 # ls -la /opt
 # for x in /opt/znapzend-${ZNAPVER}/bin/*; do ln -fs ../../../$x /usr/local/bin/; done
+# 
+# sudo cp init/org.znapzend.plist /Library/LaunchDaemons
+# sudo launchctl load /Library/LaunchDaemons/org.znapzend.plist
+# sudo launchctl list | grep znap
 # znapzend --version
-znapzend version 0.22.0
+znapzend version 0.23.6
 ```
+
+Note, 11-Aug-26: under Tahoe 26.2.1, "wget" required a brew install. The XCode command line tools (e.g. "make"), however, could not be installed, despite following the relevant prompts. One has to issue the following commands for "make" to be recognized:
+
+```zsh
+sudo xcodebuild -runFirstLaunch
+sudo xcodebuild -license accept
+```
+
+
+Old remarks follow
 
 Remember to check the section regarding [init](https://github.com/oetiker/znapzend/blob/master/init/README.md) scripts. For OS X one must use the launchd procedure as follows:
 
