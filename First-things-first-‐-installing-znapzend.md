@@ -52,9 +52,9 @@ Note, 11-Aug-26: under Tahoe 26.2.1, "wget" required a brew install. The XCode c
 sudo xcodebuild -runFirstLaunch
 sudo xcodebuild -license accept
 ```
+Amazed by the difficulty!
 
-
-Old remarks follow
+Older remarks follow, may or may not be necessary any more.
 
 Remember to check the section regarding [init](https://github.com/oetiker/znapzend/blob/master/init/README.md) scripts. For OS X one must use the launchd procedure as follows:
 
