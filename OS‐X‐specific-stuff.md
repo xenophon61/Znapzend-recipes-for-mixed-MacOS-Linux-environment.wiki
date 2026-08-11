@@ -16,6 +16,8 @@ In scripts running under MacOS, including the znapzend setups, this is the comma
 - one should use Homebrew to install a modern 3.x version (now located at `/usr/local/bin/rsync`)
 - include that in `rsync` commands run at the source machine (both MacOS and Linux)
 
+Note, 11-Aug-26 under Tahoe: did not install any non-native rsync binary.
+
 ## allow Full Disk Access for all components
 - this includes the shell (`bash`, `sh` and `zsh`), along with the `znapzend` executables but also the Homebrew version of `rsync`
 
