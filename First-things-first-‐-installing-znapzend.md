@@ -54,7 +54,7 @@ sudo xcodebuild -license accept
 ```
 Amazed by the difficulty!
 
-Older remarks follow, may or may not be necessary any more.
+_Older remarks follow, may or may not be necessary any more._
 
 Remember to check the section regarding [init](https://github.com/oetiker/znapzend/blob/master/init/README.md) scripts. For OS X one must use the launchd procedure as follows:
 
