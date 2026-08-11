@@ -1,5 +1,5 @@
-MacOS running Sonoma 14.6.1
-- [OpenZFSonOSX](https://openzfsonosx.org) version 2.2.2
+MacOS running Sonoma 14.6.1, upgraded to Tahoe 26.2.1
+- [OpenZFSonOSX](https://openzfsonosx.org) version 2.4.2
 
 ## Homebrew install
 - [znapzend](https://github.com/oetiker/znapzend) installed via [Homebrew](https://brew.sh) with a simple
