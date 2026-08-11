@@ -84,7 +84,7 @@ Otherwise, running the LaunchDaemon will throw a `255` error.
 ## The znapzend daemon plist
 
 ```zfs
-> cat /Library/LaunchDaemons/org.znapzend.plist
+~ % cat /Library/LaunchDaemons/org.znapzend.plist
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
@@ -103,9 +103,7 @@ Otherwise, running the LaunchDaemon will throw a `255` error.
 	<string>org.znapzend</string>
 	<key>ProgramArguments</key>
 	<array>
-		<string>/opt/znapzend-0.22.1/bin/znapzend</string>
-		<string>--connectTimeout=512</string>
-		<string>--features=oracleMode,compressed</string>
+		<string>/opt/znapzend-0.23.6/bin/znapzend</string>
 	</array>
 	<key>RunAtLoad</key>
 	<true/>
