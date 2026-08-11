@@ -46,7 +46,7 @@ Download the [git](https://github.com/oetiker/znapzend) to your home folder, and
 znapzend version 0.23.6
 ```
 
-Note, 11-Aug-26: under Tahoe 26.2.1, "wget" required a brew install. The XCode command line tools (e.g. "make"), however, could not be installed, despite following the relevant prompts. One has to issue the following commands for "make" to be recognized:
+Note, 11-Aug-26: under Tahoe 26.2.1, `wget` required a `brew install`. The XCode command line tools (e.g. `make`), however, could not be installed, despite following the relevant prompts. One has to issue the following commands for "make" to be recognized:
 
 ```zsh
 sudo xcodebuild -runFirstLaunch
