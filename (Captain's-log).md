@@ -5,6 +5,10 @@ There are a couple of key points to keep in mind:
 - source datasets, upon zpool creation, should be _case-insensitive_
 - the target datasets on the MacOS daily-driver machine have the zfs `readonly` flag set (see below).
 
+### August 2026 (Tahoe 26.7 RC)
+- this Tahoe version updates OpenSSH to 10.3, which is very problematic
+- a quick and dirty solution is provided in the appendix
+
 ### Summer 2026
 - installed the [Github version](https://github.com/openzfsonosx/openzfs-fork) of OpenZFS
 - the main system used to run Sequoia and the homebrew version of znapzend
