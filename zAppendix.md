@@ -209,3 +209,22 @@ MaxStartups 10:30:100
 ```
 
 That should prevent the target sleeping, as the `caffeinate -s` command is invoked during all `ssh` connections (non-interactive ones, obviously). For some reason, the `-i` argument as outlined in the man page does not work.
+
+```
+### Tahoe 26.7 RC (released August, 2026)
+- this updates OpenSSH to version 10.3
+- a multitude of problems are encountered while attempting to ssh to the target machine
+- quick workaround is to add this configuration file under /etc/ssh/sshd_config.d (in the target, i.e. server computer)
+
+% cat /etc/ssh/sshd_config.d/068-OpenSSH103-fix.conf
+#
+# Tahoe 26.7 (OpenSSH 10.3) fix
+#
+# https://forums.raspberrypi.com/viewtopic.php?t=344155&start=25
+#
+
+IPQoS=0
+```
+
+This should help.
+
