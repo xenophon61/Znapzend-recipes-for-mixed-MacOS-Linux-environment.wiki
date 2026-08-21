@@ -3,13 +3,13 @@ The key issue revolves around the `casesensitivity` feature, which is NOT compat
 **Creating a pool in MacOS** that is cross-platform-compatible (using spinning disks) should resemble this:
 
 ```zsh
-# zpool create -o ashift=12 -O casesensitivity=insensitive -O normalization=formD -O checksum=edonr -O compression=lz4 -O atime=off [pool name] /dev/diskX
+zpool create -o ashift=12 -O casesensitivity=insensitive -O normalization=formD -O checksum=edonr -O compression=lz4 -O atime=off [pool name] /dev/diskX
 ```
 
 It's best to use disk IDs instead of diskX, and this can be accomplished by first exporting, and then re-importing as follows:
 
 ```
-# zpool import -a -d /var/run/disk/by-id
+zpool import -a -d /var/run/disk/by-id
 ```
 
 Then, enable some OSX-specific features as follows (as root):
