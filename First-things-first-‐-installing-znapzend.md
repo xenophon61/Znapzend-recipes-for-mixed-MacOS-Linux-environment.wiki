@@ -57,10 +57,10 @@ Amazed by the difficulty!
 Stopping and starting the org.znapzend daemon (in /Library/LaunchDaemons) is done as follows, and differs slightly from the included prompt to send a kill -HUP command:
 
 ```
-xenophoncosteas@Altair87 ~ % sudo launchctl bootout system /Library/LaunchDaemons/org.znapzend.plist
-xenophoncosteas@Altair87 ~ % sudo launchctl list | grep znap
-xenophoncosteas@Altair87 ~ % sudo launchctl bootstrap system /Library/LaunchDaemons/org.znapzend.plist
-xenophoncosteas@Altair87 ~ % sudo launchctl list | grep znap
+sudo launchctl bootout system /Library/LaunchDaemons/org.znapzend.plist
+sudo launchctl list | grep znap
+sudo launchctl bootstrap system /Library/LaunchDaemons/org.znapzend.plist
+sudo launchctl list | grep znap
 22578	0	org.znapzend
 ```
 
