@@ -29,20 +29,20 @@ Note, 11-Aug-26: for the life of me, I could not apply the fix mentioned above i
 Download the [git](https://github.com/oetiker/znapzend) to your home folder, and then issue a `sudo su`
 
 ```zsh
-# ZNAPVER=0.23.6
-# wget https://github.com/oetiker/znapzend/releases/download/v${ZNAPVER}/znapzend-${ZNAPVER}.tar.gz
-# tar zxvf znapzend-${ZNAPVER}.tar.gz
-# cd znapzend-${ZNAPVER}
-# ./configure --prefix=/opt/znapzend-${ZNAPVER}
-# make
-# make install
-# ls -la /opt
-# for x in /opt/znapzend-${ZNAPVER}/bin/*; do ln -fs ../../../$x /usr/local/bin/; done
-# 
-# sudo cp init/org.znapzend.plist /Library/LaunchDaemons
-# sudo launchctl load /Library/LaunchDaemons/org.znapzend.plist
-# sudo launchctl list | grep znap
-# znapzend --version
+ZNAPVER=0.23.6
+wget https://github.com/oetiker/znapzend/releases/download/v${ZNAPVER}/znapzend-${ZNAPVER}.tar.gz
+tar zxvf znapzend-${ZNAPVER}.tar.gz
+cd znapzend-${ZNAPVER}
+./configure --prefix=/opt/znapzend-${ZNAPVER}
+make
+make install
+ls -la /opt
+for x in /opt/znapzend-${ZNAPVER}/bin/*; do ln -fs ../../../$x /usr/local/bin/; done
+
+sudo cp init/org.znapzend.plist /Library/LaunchDaemons
+sudo launchctl load /Library/LaunchDaemons/org.znapzend.plist
+sudo launchctl list | grep znap
+znapzend --version
 znapzend version 0.23.6
 ```
 
