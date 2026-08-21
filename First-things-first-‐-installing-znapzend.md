@@ -88,7 +88,7 @@ Remember to check the section regarding [init](https://github.com/oetiker/znapze
 /usr/local/bin/znapzend
 ```
 
-Otherwise, running the LaunchDaemon will throw a `255` error.
+Not sure if this is required in Tahoe, but included so as to be on the safe side.
 
 ## The znapzend daemon plist
 
