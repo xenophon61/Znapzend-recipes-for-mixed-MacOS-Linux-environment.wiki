@@ -54,19 +54,28 @@ sudo xcodebuild -license accept
 ```
 Amazed by the difficulty!
 
+Stopping and starting the org.znapzend daemon (in /Library/LaunchDaemons) is done as follows, and differs slightly from the included prompt to send a kill -HUP command:
+
+```
+xenophoncosteas@Altair87 ~ % sudo launchctl bootout system /Library/LaunchDaemons/org.znapzend.plist
+xenophoncosteas@Altair87 ~ % sudo launchctl list | grep znap
+xenophoncosteas@Altair87 ~ % sudo launchctl bootstrap system /Library/LaunchDaemons/org.znapzend.plist
+xenophoncosteas@Altair87 ~ % sudo launchctl list | grep znap
+22578	0	org.znapzend
+```
+
+
 _Older remarks follow, may or may not be necessary any more._
 
 Remember to check the section regarding [init](https://github.com/oetiker/znapzend/blob/master/init/README.md) scripts. For OS X one must use the launchd procedure as follows:
 
-`~ % sudo launchctl unload /Library/LaunchDaemons/org.znapzend.plist`
-
-`~ % sudo launchctl list | grep znap`
-
-`~ % sudo launchctl load -w /Library/LaunchDaemons/org.znapzend.plist`
-
-`~ % sudo launchctl list | grep znap`
-
-`31477	0	org.znapzend`
+```
+~ % sudo launchctl unload /Library/LaunchDaemons/org.znapzend.plist
+~ % sudo launchctl list | grep znap
+~ % sudo launchctl load -w /Library/LaunchDaemons/org.znapzend.plist
+~ % sudo launchctl list | grep znap
+31477	0	org.znapzend
+```
 
 ## System Preferences:Security to allow full disk access for the following
 ```
